@@ -1,0 +1,12 @@
+
+
+
+curl --location 'https://op1.pgsb.ir/oauth/token' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--header 'Authorization: Basic ZjQ0MmRmNWU5Y2UwNGM4NzhmNTQ3YTFlMzExZjkxNmQ6cWYyOE4xbE1oamhEU1o0Qg==' \
+--data-urlencode 'grant_type=password' \
+--data-urlencode 'username=parsianbank' \
+--data-urlencode 'password=o1N7De%%ormH'
+
+
+

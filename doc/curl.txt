@@ -1,0 +1,362 @@
+curl --location 'https://192.168.247.144:8243/channelServices/1.0/getApprovalInfoInquiry' \
+--header 'accept: */*' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX25hbWUiOiI1NTk1NDU3MTk2MDU0MDczIiwic2NvcGUiOlsic2VydmljZUlEX21hdGNoaW5nIiwiZ2V0QXBwcm92YWxJbmZvSW5xdWlyeSIsImNpdmlsUmVnaXN0cmF0aW9uR2V0RXN0ZWxhbTN0IiwiZ2V0Q3VzdG9tZXJJbmZvIiwiZ2V0RGVwb3NpdHMiLCJnZXRDdXN0b21lck5vV2l0aE5hdGlvbmFsTm9PckZvcmVpZ25lck5vIl0sImNoYW5uZWxUeXBlIjoiU09GVFdBUkVfQUdFTlQiLCJpc0RpcmVjdERlYml0IjpmYWxzZSwiZXhwIjoxNzUyNTAwMjc4LCJidXNzaW5lc3NCcmFuZE5hbWUiOiJwdWJsaWMtYmFyYXQiLCJqdGkiOiIwYTQ1OWRjNy0xN2VmLTRjMTctYTY1NS1iYTIxZWRiZjc1Y2UiLCJjdXN0b21lck5vIjoiNTU5NTQ1NzE5NjA1NDA3MyIsImNsaWVudF9pZCI6IjU1OTU0NTcxOTYwNTQwNzMiLCJ1c2VybmFtZSI6IjU1OTU0NTcxOTYwNTQwNzMifQ.yYkPu3yQ8WBfatlXpxoj4BG1RfyqikBsxguSc0VcDxB96xQFc16uHb-GxnsB0GFBLwzUvKn1L0PdZcdHmqTrPnY9hxT9BTWfOhPuffKFQPpjPgY7PIM6yXDJOfRq55c18uQtfLPUOk3PHhru2OKD9hbdluTuHeLjAxQmYM5Cxv7c6m7XpEZ20O-LBqPGH6ugElGPNKtjxvMCXKjsuSwBCf1feks2DXq39GzJouiDE58DkFeqntk7xK9hGGm8uMd8qrcFNSufBCqiPCN8DOJvzLAmfCJOsY9liaxxoZPBQNvJEuUxnGqwXutfjZ2gl2XwFIQJwxDx97_2BcBrugtGCw' \
+--header 'Cookie: cookiesession1=678B28998F19F646AF5785BD1E131DC8' \
+--data '{
+  "loanFileNumber": "0082740453"
+}'
+
+curl --location 'https://192.168.247.144:8243/channelServices/1.0/getBranches' \
+--header 'accept: */*' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX25hbWUiOiI1NTk1NDU3MTk2MDU0MDczIiwic2NvcGUiOlsic2VydmljZUlEX21hdGNoaW5nIiwiY2l2aWxSZWdpc3RyYXRpb25HZXRFc3RlbGFtM3QiLCJnZXRDdXN0b21lckluZm8iLCJnZXREZXBvc2l0cyIsImdldEN1c3RvbWVyTm9XaXRoTmF0aW9uYWxOb09yRm9yZWlnbmVyTm8iXSwiY2hhbm5lbFR5cGUiOiJTT0ZUV0FSRV9BR0VOVCIsImlzRGlyZWN0RGViaXQiOmZhbHNlLCJleHAiOjE3NTI0OTkzNDcsImJ1c3NpbmVzc0JyYW5kTmFtZSI6InB1YmxpYy1iYXJhdCIsImp0aSI6ImQwOTExNDMyLWVhMmYtNDY2NS1hYTVlLWYwZGJiMGRlNjJmNSIsImN1c3RvbWVyTm8iOiI1NTk1NDU3MTk2MDU0MDczIiwiY2xpZW50X2lkIjoiNTU5NTQ1NzE5NjA1NDA3MyIsInVzZXJuYW1lIjoiNTU5NTQ1NzE5NjA1NDA3MyJ9.ooicfUNphkmPk-ZXVe6v0JRzfA_ggdRoLbgnxNS7gpB-bRTvQVuKomzbwc_3ZSAMRy6WVjy01alGctJa8XL6rIWg3ixORaiPuxutUJebkEJCUb8E-R3dBJBtJdHeOmQ9NlHEIxbCMyiXnr-GRj70BjY3cRmYWIBfhRorxI4nbrppyi8cbfxiPq0D_U1UY1TXm21_2Ug_wnVM9niwci17FHcE8NiGEhnZ3qSHTH_V0__uSnGwpFcPGAvxdPWgBeu92QzaL3sY2FQC8FW0UdkYECgXWlYsb8PF4TOk8b2TLLYOgLxvnbs4v3kTbYxupszzawTWdg_sRIOt1xwDsd_k8w' \
+--header 'Cookie: cookiesession1=678B28998F19F646AF5785BD1E131DC8' \
+--data '{
+  "loanFileNumber": "0082740453"
+}'
+
+curl --location 'https://192.168.247.144:8243/channelServices/1.0/getCustomerNoWithNationalNoOrForeignerNo' \
+--header 'accept: */*' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX25hbWUiOiI1NTk1NDU3MTk2MDU0MDczIiwic2NvcGUiOlsic2VydmljZUlEX21hdGNoaW5nIiwiY2l2aWxSZWdpc3RyYXRpb25HZXRFc3RlbGFtM3QiLCJnZXRDdXN0b21lckluZm8iLCJnZXREZXBvc2l0cyIsImdldEN1c3RvbWVyTm9XaXRoTmF0aW9uYWxOb09yRm9yZWlnbmVyTm8iXSwiY2hhbm5lbFR5cGUiOiJTT0ZUV0FSRV9BR0VOVCIsImlzRGlyZWN0RGViaXQiOmZhbHNlLCJleHAiOjE3NTI0OTk1MTIsImJ1c3NpbmVzc0JyYW5kTmFtZSI6InB1YmxpYy1iYXJhdCIsImp0aSI6ImJkMzIyYmMzLTA1OTQtNDViOC1iYjI4LWU2NTI1MGE1YWYwOCIsImN1c3RvbWVyTm8iOiI1NTk1NDU3MTk2MDU0MDczIiwiY2xpZW50X2lkIjoiNTU5NTQ1NzE5NjA1NDA3MyIsInVzZXJuYW1lIjoiNTU5NTQ1NzE5NjA1NDA3MyJ9.uXAWUpDKpnksjQnbnRSp8tGYmjoXtJxGSznBofsxB62ynBAoFNJUI8ry0YomeeQuIqMH1Kz9yAJV06QyigGm0dUZx_y116UL_TY5YGd5MQk_cbu1nXauVAL4hbApC4-V9tmFaqQ983aTixhqHqsAIaJNzTpaIir4q0oANf2U57a99aQsckuqbOoNUvnpuPYAa5uDkfl6OoqSi5Xsh3UDGOZzKpjyks6IIsfe9x3w68zpH9F9gCtD_98sAlhBtVc-B-SYds4aTC_OLrg8bEQAB5jEcz7VcDLjKJYnhvJSTNRyMijFgcYH2qdWZ5-vpLqbZXe5TPMcv8L64DxpXIRjYA' \
+--header 'Cookie: cookiesession1=678B28998F19F646AF5785BD1E131DC8' \
+--data '{
+  "nationalCodeNo": "0082740453"
+}'
+
+curl --location 'http://192.168.247.144:8280/channelServices/1.0/getCustomerInfo' \
+--header 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX25hbWUiOiI1NTk1NDU3MTk2MDU0MDczIiwic2NvcGUiOlsic2VydmljZUlEX21hdGNoaW5nIiwiY2l2aWxSZWdpc3RyYXRpb25HZXRFc3RlbGFtM3QiLCJnZXRDdXN0b21lckluZm8iLCJnZXREZXBvc2l0cyJdLCJjaGFubmVsVHlwZSI6IlNPRlRXQVJFX0FHRU5UIiwiaXNEaXJlY3REZWJpdCI6ZmFsc2UsImV4cCI6MTc1MjQ5ODIxMSwiYnVzc2luZXNzQnJhbmROYW1lIjoicHVibGljLWJhcmF0IiwianRpIjoiZTEyMTliNTYtODkyZi00ZTkyLWFkZmUtYjMyYmYzOTU5OGMxIiwiY3VzdG9tZXJObyI6IjU1OTU0NTcxOTYwNTQwNzMiLCJjbGllbnRfaWQiOiI1NTk1NDU3MTk2MDU0MDczIiwidXNlcm5hbWUiOiI1NTk1NDU3MTk2MDU0MDczIn0.LlLD8gwObVLxv-ffgNNvukTLOoIrcv-zDKQAWAIgsV5rEWe70F_m0HxNXNgg_gNLL1W0aSXhbk3vrDt-I9XqnTyHOMygDquO2N5Mtnfi-Ag16pTiTKh-rz1ULdv_xR2T1OAVaqiG9atMIJ1j8qwR8CgoQAnqKPQUUGTj2gzVGl43pZENHMnUjZwSMYYBZ8Te33uo6Fbva58NuP6zJniZJRaqWQ9E4Osms1RUKGcqUhvb4voIl_qER-1BYmEssa3HG22Ru0ZkAY9IZagk0SNJrIeRYsZFJU7dEpywExudoYjnjOpSTR6Op8LbCKTnGUU8CXgO_Nj8PvYu1bUtqYEGvQ' \
+--header 'Content-Type: application/json' \
+--data '{
+    "cif":"9336009"
+}'
+
+curl --location 'https://192.168.247.144:8243/shahkar-gateway/1.0/serviceID-matching' \
+--header 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX25hbWUiOiI1NTk1NDU3MTk2MDU0MDczIiwic2NvcGUiOlsic2VydmljZUlEX21hdGNoaW5nIiwiY2l2aWxSZWdpc3RyYXRpb25HZXRFc3RlbGFtM3QiLCJnZXRDdXN0b21lckluZm8iLCJnZXREZXBvc2l0cyJdLCJjaGFubmVsVHlwZSI6IlNPRlRXQVJFX0FHRU5UIiwiaXNEaXJlY3REZWJpdCI6ZmFsc2UsImV4cCI6MTc1MjQ5OTE0NiwiYnVzc2luZXNzQnJhbmROYW1lIjoicHVibGljLWJhcmF0IiwianRpIjoiOThiNzc4MjYtYjE1NS00MGI4LTkwODctYTMwMmY0NTk1NzdhIiwiY3VzdG9tZXJObyI6IjU1OTU0NTcxOTYwNTQwNzMiLCJjbGllbnRfaWQiOiI1NTk1NDU3MTk2MDU0MDczIiwidXNlcm5hbWUiOiI1NTk1NDU3MTk2MDU0MDczIn0.WUa9i8kQ2ya7cS6Cmj-ap0c9x1cxwtOwmJMAFamqveIHflJEvNv3Ea0VxKLEGvw_YuxE0DfcWuvET_xNVkJk7eUG-oRu_WkAKorDityRjDGvoMWzm6JvgCEj4aenrDnkyFMq7XUiQloANm45r1nTAj_BXQobK_vzFrvWJDXR-oxNCSVBMYi9_uBsVLLIkwID9PMRMi6Vb5c_HDW6G4zxT75dVDNGnuNKNM6bbXjLTUSWNJi6Pe7OTQApF4T8m5Npgq115hMY-Dtxb7v69AiJ6zFmFenNML9RUZi80PItDvjB13XejWgfrnaUtz9lDJu69cFmkYBI-d9TSODueTt11A' \
+--header 'Content-Type: application/json' \
+--data '{
+    "identificationNo": "0082740453",
+    "serviceNumber": "09120590480"
+}'
+
+curl --location 'http://192.168.247.144:8280/civil_registration/1.0/getEstelam3T' \
+--header 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX25hbWUiOiI1NTk1NDU3MTk2MDU0MDczIiwic2NvcGUiOlsic2VydmljZUlEX21hdGNoaW5nIiwiY2l2aWxSZWdpc3RyYXRpb25HZXRFc3RlbGFtM3QiLCJnZXRDdXN0b21lckluZm8iLCJnZXREZXBvc2l0cyJdLCJjaGFubmVsVHlwZSI6IlNPRlRXQVJFX0FHRU5UIiwiaXNEaXJlY3REZWJpdCI6ZmFsc2UsImV4cCI6MTc1MjQ5OTIyOSwiYnVzc2luZXNzQnJhbmROYW1lIjoicHVibGljLWJhcmF0IiwianRpIjoiYzVlMmU5OGYtZTYyNy00MTMwLWE4MmYtYjI3MDFjMTNmM2Q3IiwiY3VzdG9tZXJObyI6IjU1OTU0NTcxOTYwNTQwNzMiLCJjbGllbnRfaWQiOiI1NTk1NDU3MTk2MDU0MDczIiwidXNlcm5hbWUiOiI1NTk1NDU3MTk2MDU0MDczIn0.2ZRv7IUQc8RdnGiANvYELVJVMw26dCz0HQNofW5cut7PtjAPL-JtL1BfyT4PwCR9G973octlj03df0_-W8OcvEjwlnA5itOKhc6Hgj041-oqf4wHXp2tecuBrDsdN2nRfUXaC42wwD6OHAU7rvTLXoQ0WEkm6qqNWS4vXm3nFJjuAd2h5mEoYAIgyuasPCFPFWkGdiafFJLVyzmz0igvKz-8fC9lRoMftPValGZUSIQQudTiJuiA5eTtKqnfP0_bbam6lMlHOaBAp7lfaz-87y7XYvZThGRVYfym2jskasEgL1YAKHp7nSvf9cHnjXLcldJCqcO3Fx8XbKroMuFxig' \
+--header 'Content-Type: application/json' \
+--data '{
+    "identificationNo": "0082740453",
+    "serviceNumber": "09120590480"
+}'
+
+curl --location 'https://192.168.247.144:8243/channelServices/1.0/normalTransfer' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX25hbWUiOiI1NTk1NDU3MTk2MDU0MDczIiwic2NvcGUiOlsiZ2V0QnJhbmNoZXMiLCJnZXRCYW5rR3VhcmFudGVlSW5mb3JtYXRpb24iLCJzZXJ2aWNlSURfbWF0Y2hpbmciLCJnZXRBcHByb3ZhbEluZm9JbnF1aXJ5IiwiY2l2aWxSZWdpc3RyYXRpb25HZXRFc3RlbGFtM3QiLCJhY2hOb3JtYWxUcmFuc2ZlciIsImdldEN1c3RvbWVySW5mbyIsIm5vcm1hbFRyYW5zZmVyIiwiZ2V0RGVwb3NpdHMiLCJnZXRDdXN0b21lck5vV2l0aE5hdGlvbmFsTm9PckZvcmVpZ25lck5vIl0sImNoYW5uZWxUeXBlIjoiU09GVFdBUkVfQUdFTlQiLCJpc0RpcmVjdERlYml0IjpmYWxzZSwiZXhwIjoxNzUyNTAxODUzLCJidXNzaW5lc3NCcmFuZE5hbWUiOiJwdWJsaWMtYmFyYXQiLCJqdGkiOiI0NTNhOGMzOS04NjI2LTQ5YzktYmFhNS0xMDcxMjZmMGU1OTAiLCJjdXN0b21lck5vIjoiNTU5NTQ1NzE5NjA1NDA3MyIsImNsaWVudF9pZCI6IjU1OTU0NTcxOTYwNTQwNzMiLCJ1c2VybmFtZSI6IjU1OTU0NTcxOTYwNTQwNzMifQ.PymnjyCWY0Lv4HE5FxLQHVCFDuljwhUiIqPYeVXzvRq5rhIBa4GmP5L1KUbHakYqppwB69hDufJybFJIR35UPN868Zu-EfBbVHe3HkPhJ8-PRCqTJoa76A93wuVb4P8GmsvPfKzDDb2mJ7rbrqYMn_XBk6_6IPuSniZ-tt6OnVnQ-YfZjAhnPDB5xw0XtMlyx7NrjNbFSnG8jh2ZoLbw7HbQCWKYRDkQWKWH7PhSMxO9wuPGHVWgrg7y3WuC65MOkX8SlxUuhQOEKj_As-qr7vE5ejZTwpkQKskJ0RYhfOHkmWFcOZdsGa4b_oB7UqbspHZ_XhmaCRgaz9rdr574Og' \
+--data '{
+    "REFER TO DOC FOR TRANSFER":"REFER TO DOC FOR TRANSFER"
+}'
+
+curl --location 'https://192.168.247.144:8243/channelServices/1.0/achNormalTransfer' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX25hbWUiOiI1NTk1NDU3MTk2MDU0MDczIiwic2NvcGUiOlsiZ2V0QnJhbmNoZXMiLCJnZXRCYW5rR3VhcmFudGVlSW5mb3JtYXRpb24iLCJzZXJ2aWNlSURfbWF0Y2hpbmciLCJnZXRBcHByb3ZhbEluZm9JbnF1aXJ5IiwiY2l2aWxSZWdpc3RyYXRpb25HZXRFc3RlbGFtM3QiLCJhY2hOb3JtYWxUcmFuc2ZlciIsImdldEN1c3RvbWVySW5mbyIsIm5vcm1hbFRyYW5zZmVyIiwiZ2V0RGVwb3NpdHMiLCJnZXRDdXN0b21lck5vV2l0aE5hdGlvbmFsTm9PckZvcmVpZ25lck5vIl0sImNoYW5uZWxUeXBlIjoiU09GVFdBUkVfQUdFTlQiLCJpc0RpcmVjdERlYml0IjpmYWxzZSwiZXhwIjoxNzUyNTAxODUzLCJidXNzaW5lc3NCcmFuZE5hbWUiOiJwdWJsaWMtYmFyYXQiLCJqdGkiOiI0NTNhOGMzOS04NjI2LTQ5YzktYmFhNS0xMDcxMjZmMGU1OTAiLCJjdXN0b21lck5vIjoiNTU5NTQ1NzE5NjA1NDA3MyIsImNsaWVudF9pZCI6IjU1OTU0NTcxOTYwNTQwNzMiLCJ1c2VybmFtZSI6IjU1OTU0NTcxOTYwNTQwNzMifQ.PymnjyCWY0Lv4HE5FxLQHVCFDuljwhUiIqPYeVXzvRq5rhIBa4GmP5L1KUbHakYqppwB69hDufJybFJIR35UPN868Zu-EfBbVHe3HkPhJ8-PRCqTJoa76A93wuVb4P8GmsvPfKzDDb2mJ7rbrqYMn_XBk6_6IPuSniZ-tt6OnVnQ-YfZjAhnPDB5xw0XtMlyx7NrjNbFSnG8jh2ZoLbw7HbQCWKYRDkQWKWH7PhSMxO9wuPGHVWgrg7y3WuC65MOkX8SlxUuhQOEKj_As-qr7vE5ejZTwpkQKskJ0RYhfOHkmWFcOZdsGa4b_oB7UqbspHZ_XhmaCRgaz9rdr574Og' \
+--data '{
+    "REFER TO DOC FOR TRANSFER":"REFER TO DOC FOR TRANSFER"
+}'
+
+curl --location 'https://192.168.247.144:8243/channelServices/1.0/getBankGuaranteeInformation' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX25hbWUiOiI1NTk1NDU3MTk2MDU0MDczIiwic2NvcGUiOlsiZ2V0QnJhbmNoZXMiLCJnZXRCYW5rR3VhcmFudGVlSW5mb3JtYXRpb24iLCJzZXJ2aWNlSURfbWF0Y2hpbmciLCJnZXRBcHByb3ZhbEluZm9JbnF1aXJ5IiwiY2l2aWxSZWdpc3RyYXRpb25HZXRFc3RlbGFtM3QiLCJhY2hOb3JtYWxUcmFuc2ZlciIsImdldEN1c3RvbWVySW5mbyIsIm5vcm1hbFRyYW5zZmVyIiwiZ2V0RGVwb3NpdHMiLCJnZXRDdXN0b21lck5vV2l0aE5hdGlvbmFsTm9PckZvcmVpZ25lck5vIl0sImNoYW5uZWxUeXBlIjoiU09GVFdBUkVfQUdFTlQiLCJpc0RpcmVjdERlYml0IjpmYWxzZSwiZXhwIjoxNzUyNTAyMDE5LCJidXNzaW5lc3NCcmFuZE5hbWUiOiJwdWJsaWMtYmFyYXQiLCJqdGkiOiI4Y2JkNzg2ZC1mOTU0LTQ4MmMtOWVlYy1mNTMxZTRlMTk2NzYiLCJjdXN0b21lck5vIjoiNTU5NTQ1NzE5NjA1NDA3MyIsImNsaWVudF9pZCI6IjU1OTU0NTcxOTYwNTQwNzMiLCJ1c2VybmFtZSI6IjU1OTU0NTcxOTYwNTQwNzMifQ.Za8Dk3fZ3nMWh2PQPuskaVgEBIrwuT0eQCJJK74ufRnSEalPqu8k2rxh0iF5JjLHietjTXstqos3anrWisr6rTK09KwHdTsIU4x39RS6cFyKJF-tZT2VnNi5-6DEsMOx_YsYdkFKk-qG2QdLxFsiYK8xCk8hOSW3InrOi_iDzp84uqMgKaXpLCaJZ9blTTeRloIY5rs_yKfSvmCRaDUBY_XkEPJAE177JoZbZwsubiTwSFXBGwO74Odp0Y0U4bh895pY084a7SdjEkfmHQSpUfsiT0ZgnBhtAuk_DmXtCeuLhhVblcYd0J56XW01DYhShbWEMW8hfDaaezPGxEwtAA' \
+--data '{
+    "fileNumber": 76100673641608,
+    "nationalCode": "5459761093",
+    "sepamNumber": null
+}'
+
+curl --location 'https://192.168.247.144:8243/channelServices/1.0/getAllWithdrawalConditionCustomers' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX25hbWUiOiI1NTk1NDU3MTk2MDU0MDczIiwic2NvcGUiOlsiZ2V0QnJhbmNoZXMiLCJnZXRBbGxXaXRoZHJhd2FsQ29uZGl0aW9uQ3VzdG9tZXJzIiwiZ2V0QmFua0d1YXJhbnRlZUluZm9ybWF0aW9uIiwic2VydmljZUlEX21hdGNoaW5nIiwiZ2V0QXBwcm92YWxJbmZvSW5xdWlyeSIsImNpdmlsUmVnaXN0cmF0aW9uR2V0RXN0ZWxhbTN0IiwiYWNoTm9ybWFsVHJhbnNmZXIiLCJnZXRDdXN0b21lckluZm8iLCJub3JtYWxUcmFuc2ZlciIsImdldERlcG9zaXRzIiwiZ2V0Q3VzdG9tZXJOb1dpdGhOYXRpb25hbE5vT3JGb3JlaWduZXJObyJdLCJjaGFubmVsVHlwZSI6IlNPRlRXQVJFX0FHRU5UIiwiaXNEaXJlY3REZWJpdCI6ZmFsc2UsImV4cCI6MTc1MjUwMzQyMCwiYnVzc2luZXNzQnJhbmROYW1lIjoicHVibGljLWJhcmF0IiwianRpIjoiZjRkNWUwYmYtZTRkZS00YTU1LWJjNTAtMDNkMTA3ZjdhY2M0IiwiY3VzdG9tZXJObyI6IjU1OTU0NTcxOTYwNTQwNzMiLCJjbGllbnRfaWQiOiI1NTk1NDU3MTk2MDU0MDczIiwidXNlcm5hbWUiOiI1NTk1NDU3MTk2MDU0MDczIn0.kZbluImfHWh-Zn2JNth1aKDWT6AEkKYwRpwNaaCFzTlT4vzvUo9dbEv5P9-UBYOJDzdlFzApqBIKIh26N8bzXZStEDX6A_zQeyS0KPNxww1JylNRjyhjS5J_vMQG3RFEDeaOn1pxpufVDZopruRstjMZafZoF8d92SZiDpHvQ7yd1nhC1GyRDk7aTPr4w8cvgvANe_FMesJn3zjpb5KWK9KBdvDVzMYGTTzg-kMUmLWzk1fHFQ11c3c4dF1HvxMwQDaiihOg2Ct0foCPKkUavzJCl6C6IpSZDCrZWOTI8w_ZGsZ3A9nY2PSK22gTIw9kPt59BEN33rxYjzUuc9rNmQ' \
+--data '{
+    "fileNumber": 76100673641608,
+    "nationalCode": "5459761093",
+    "sepamNumber": null
+}'
+
+curl --location 'https://192.168.247.144:8243/sana/1.0/CheckPersonRegisteration' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX25hbWUiOiI1NTk1NDU3MTk2MDU0MDczIiwic2NvcGUiOlsiZ2V0QWxsV2l0aGRyYXdhbENvbmRpdGlvbkN1c3RvbWVycyIsImdldEJhbmtHdWFyYW50ZWVJbmZvcm1hdGlvbiIsInNlcnZpY2VJRF9tYXRjaGluZyIsImdldEFwcHJvdmFsSW5mb0lucXVpcnkiLCJjaXZpbFJlZ2lzdHJhdGlvbkdldEVzdGVsYW0zdCIsIm5vcm1hbFRyYW5zZmVyIiwiZ2V0QnJhbmNoZXMiLCJDaGVja1BlcnNvblJlZ2lzdGVyYXRpb24iLCJhY2hOb3JtYWxUcmFuc2ZlciIsImdldEN1c3RvbWVySW5mbyIsImdldERlcG9zaXRzIiwiZ2V0Q3VzdG9tZXJOb1dpdGhOYXRpb25hbE5vT3JGb3JlaWduZXJObyJdLCJjaGFubmVsVHlwZSI6IlNPRlRXQVJFX0FHRU5UIiwiaXNEaXJlY3REZWJpdCI6ZmFsc2UsImV4cCI6MTc1MjUwNDgyOSwiYnVzc2luZXNzQnJhbmROYW1lIjoicHVibGljLWJhcmF0IiwianRpIjoiMWE1MDMzMTQtZDY0Yi00MGVkLWI4MTAtMGZkYzgwZDllNzc4IiwiY3VzdG9tZXJObyI6IjU1OTU0NTcxOTYwNTQwNzMiLCJjbGllbnRfaWQiOiI1NTk1NDU3MTk2MDU0MDczIiwidXNlcm5hbWUiOiI1NTk1NDU3MTk2MDU0MDczIn0.eAZ1nQV7l1TceE1cNZm3BzFQ-Qu71clOhA8qjGvtSYCKh6gtFkF-xb5eDIvWEuCOvVqoEc814ctxLzA3IS3weFmVrKfNLsC8xTyenYat3yXeRHG-naVjo5znyR9leU3O71Tmy_CIUzGZTSVBK4L6kxbCEBnUp1EwRy_ntYexp9NM1jYd9r9sRMtXqwfIuExDit6pdpgy2R6ah8fI51V3AnPDv4Ie2ccFrvScdT99ybBb5jiWZMeScXbe8T0YvLL76Q82qY4G5wY2Igwv0f7vsfq2L8-mi9u4roX2xbTJCHgYLQrAYAeFZffLYSmbVgUVuy-Nif4kAp8GE-X5gA8HsA' \
+--data '{
+    "nationalityCod": "0017644267",
+    "personTyp": "1"
+}'
+ 
+
+curl --location 'http://192.168.247.144:8280/scf/1.0/v1/inquiry' \
+--header 'clientInfo: ss' \
+--header 'Content-Type: application/json' \
+--data '{
+    "issuerNN": "0021219745",
+    "draftId":"5339551145520294"
+}'
+
+D02 - درخواست شناسه واریز مالیات حق تمبر
+curl --location 'http://192.168.247.144:8280/scf/1.0/v1/publish/payment-number' \
+--header 'Content-Type: application/json' \
+--header 'terminalId: 100' \
+--header 'clientInfo: ss' \
+--data '{
+  "issuerType": "I",
+  "issuerNN": "0017644267",
+  "issuerSanaCheck": true,
+  "recipientType": "C",
+  "recipientNN": "3456789012",
+  "ownerType": "I",
+  "ownerNN": "1234567890",
+  "amount": 10000000,
+  "sepamCode": "1234567890123456"
+}'
+
+D03 - درخواست صدور برات سپامی
+curl --location 'http://192.168.247.144:8280/scf/1.0/v1/publish/sepam/request' \
+--header 'Content-Type: application/json' \
+--header 'terminalId: 100' \
+--header 'clientInfo: ss' \
+--data '{
+  "paymentId": 123456,
+  "requestId": "REQ-20240715-001",
+  "issuerSanaCheck": true,
+  "issuerCellphone": "09123456789",
+  "issuerFullName": "علی رضایی",
+  "issuerAccountNumber": "IR123456789012345678901234",
+  "issuerAddress": "تهران، خیابان آزادی",
+  "issuerPostalCode": "1234567890",
+  "recipientCellphone": "09351234567",
+  "recipientFullName": "حسین حسینی"
+}'
+
+
+D04 - نهایی‌سازی صدور برات سپامی
+curl --location --request POST 'http://192.168.247.144:8280/scf/1.0/v1/publish/sepam/finalize' \
+--header 'Content-Type: application/json' \
+--header 'terminalId: 100' \
+--header 'clientInfo: ss' \
+--data '{
+  "requestId": "REQ-20240715-001",
+  "signedPdf": "BASE64_PDF_STRING"
+}'
+
+
+D05 - درخواست صدور برات عادی (اعلام واریز)
+curl --location --request POST 'http://192.168.247.144:8280/scf/1.0/v1/publish/request' \
+--header 'Content-Type: application/json' \
+--header 'clientInfo: ss' \
+--data '{
+  "paymentId": 987654,
+  "requestId": "REQ-20240715-002",
+  "issuerSanaCheck": true,
+  "issuerFullName": "رضا کاظمی",
+  "issuerAccountNumber": "IR987654321098765432109876",
+  "issuerPostalCode": "9876543210",
+  "recipientFullName": "مهدی موسوی",
+  "recipientCellphone": "09128889999",
+  "ownerNN": "1234567890",
+  "amount": 7500000
+}'
+
+D06: ثبت توضیحات برات‌گیر (Recipient Description)
+ curl --location 'http://192.168.247.144:8280/scf/1.0/v1/publish/recipient-description' \
+--header 'Content-Type: application/json' \
+--header 'clientInfo: ss' \
+--header 'token: YOUR_ACCESS_TOKEN' \
+--data '{
+    "requestId": "REQ1234567890",
+    "recipientNN": "1234567890"
+  }'
+ 
+D07: درج امضا (Stakeholder Signature)
+ curl --location 'http://192.168.247.144:8280/scf/1.0/v1/publish/stakeholder-signature' \
+--header 'Content-Type: application/json' \
+--header 'clientInfo: ss' \
+--header 'token: YOUR_ACCESS_TOKEN' \
+--data '{
+    "requestId": "REQ1234567890",
+    "hasAllSignatures": true,
+    "signedPdf": "BASE64_PDF_STRING"
+  }'
+  
+---
+D08: دریافت لیست درخواست‌های من (My Requests)
+---
+---
+وبسرويس استعالم درخواست صدور من - 09D
+---
+
+D10: انصراف از درخواست صدور برات (Cancel Issue Request)
+curl --location 'http://192.168.247.144:8280/scf/1.0/v1/publish/request/cancel' \
+--header 'Content-Type: application/json' \
+--header 'clientInfo: ss' \
+--header 'token: YOUR_ACCESS_TOKEN' \
+--data '{
+    "requestId": "REQ1234567890"
+  }'
+ 
+---
+
+وبسرويس درخواست ظهرنويسی برات الكترونيك - 11D
+curl --location 'http://192.168.247.144:8280/scf/1.0/v1/endorsement/request' \
+--header 'Content-Type: application/json' \
+--header 'clientInfo: ss' \
+--header 'token: YOUR_ACCESS_TOKEN' \
+
+---
+D12: نهایی‌سازی ظهرنویسی (Finalize Endorsement)
+curl --location 'http://192.168.247.144:8280/scf/1.0/v1/endorsement/finalize' \
+--header 'Content-Type: application/json' \
+--header 'clientInfo: ss' \
+--header 'token: YOUR_ACCESS_TOKEN' \
+--data '{
+    "requestId": "REQ1234567890",
+    "signedPdf": "BASE64"
+  }'
+  
+---
+D13: درخواست ضمانت برات الکترونیکی (Guarantee Request)
+curl --location 'http://192.168.247.144:8280/scf/1.0/v1/guarantee/request' \
+--header 'Content-Type: application/json' \
+--header 'clientInfo: ss' \
+--header 'token: YOUR_ACCESS_TOKEN' \
+--data '{
+    
+  }'
+  
+---
+وبسرويس نهاييسازی ضمانت برات الكترونيك - 14D
+curl --location 'http://192.168.247.144:8280/scf/1.0/v1/guarantee/finalize' \
+--header 'Content-Type: application/json' \
+--header 'clientInfo: ss' \asdasd
+--header 'token: YOUR_ACCESS_TOKEN' \
+--data '{
+    "requestId": "REQ1234567890",
+    "signedPdf": "BASE64"
+  }'
+  
+---
+وبسرويس درخواست تسويه تدريجي برات الكترونيك - 15D
+curl --location 'http://192.168.247.144:8280/scf/1.0/v1/settlement/gradual/request' \
+--header 'Content-Type: application/json' \
+--header 'clientInfo: ss' \
+--header 'token: YOUR_ACCESS_TOKEN' \
+--data '{
+    "settlementAmount": 500000,
+    "ownerNN": "0017644267",
+    "draftId":"1234"
+  }'
+  
+---
+ D16: نهایی‌سازی تسویه تدریجی
+curl --location 'http://192.168.247.144:8280/scf/1.0/v1/settlement/gradual/finalize' \
+--header 'Content-Type: application/json' \
+--header 'clientInfo: ss' \
+--header 'token: YOUR_ACCESS_TOKEN' \
+--data '{
+    "requestId": "REQ1234567890",
+    "signedPdf": "BASE64"
+  }'
+---
+D17: درخواست تسویه کامل (Full Settlement Request)
+curl --location 'http://192.168.247.144:8280/scf/1.0/v1/settlement/request' \
+--header 'Content-Type: application/json' \
+--header 'clientInfo: ss' \
+--header 'token: YOUR_ACCESS_TOKEN' \
+--data '{
+    "ownerNN": "0017644267",
+    "settlementAmount": 1000,
+    "draftId": "1234"
+  }'
+  
+ 
+---
+  وبسرويس نهاييسازی تسويه كامل برات الكترونيك - 18D
+ curl --location 'http://192.168.247.144:8280/scf/1.0/v1/settlement/finalize' \
+--header 'Content-Type: application/json' \
+--header 'clientInfo: ss' \
+--header 'token: YOUR_ACCESS_TOKEN' \
+--data '{
+    "requestId": "REQ1234567890",
+    "signedPdf": "BASE64"
+}'
+
+---
+وبسرويس استعالم برات الكترونيك - 19D
+curl --location 'http://192.168.247.144:8280/scf/1.0/v1/inquiry' \
+--header 'Content-Type: application/json' \
+--header 'clientInfo: ss' \
+--header 'token: YOUR_ACCESS_TOKEN' \
+--data '{
+    "issuerNN": "0017644267",
+    "draftId": "123465"
+}'
+
+---
+وبسرويس استعالم وضعيت برات الكترونيك - 20D
+---
+
+وبسرويس استعالم نقش فرد در برات الكترونيك - 21D
+
+curl --location 'http://192.168.247.144:8280/promissory/1.0/v1/role/inquiry' \
+--header 'Content-Type: application/json' \
+--header 'clientInfo: ss' \
+--header 'token: YOUR_ACCESS_TOKEN' \
+--data '{
+    "nationalNumber": "0017644267",
+    "draftId": "123465"
+}'
+
+---
+
+وبسرويس واكشي فهرست اطالعات برات با شماره ملي نسخه 2
+1 D22 -
+
+---
+
+وبسرويس واكشي سند برات الكترونيك - 23D
+
+---
+
+وبسرويس انصراف از درخواست مرتبط روي برات الكترونيكي – 24D
+---
+
+وبسرويس دريافت پيشنويس درخواست عمليات بر روي برات الكترونيك -
+D25
+
+---
+وبسرويس استعالم فهرست ظهرنويسيهای برات)سپامي( – 26D
+---
+
+وبسرويس استعالم يک واحد ظهرنويسي بخشي برات - 27D
+
+---
+
+وبسرويس دريافت فهرست براتهای سپامی اطالعرسانی نشده - 28D
+
+---
+
+وبسرويس دريافت فهرست حذف درخواستهاي صدور برات سپامي
+اطالعرسانی نشده - 29D
+
+---
+وبسرويس دريافت فهرست ظهرنويسي برات های سپامی اطالعرسان ی نشده–
+D30
+
+---
+
+وبسرويس دريافت فهرست تسويه كامل براتهای سپامی اطالعرسانی نشده–
+D31
+
+---
+
+وبسرويس درخواست ظهرنويسی برات الكترونيك نسخه 2 - 32D
+---
+
+وبسرويس نهاييسازی ظهرنويسي برات الكترونيك نسخه 2 – 33D
+
+---
+

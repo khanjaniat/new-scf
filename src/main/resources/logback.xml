@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration scan="false">
+    <property name="DEV_HOME" value="../log" />
+
+    <appender name="FILE-TXN" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${DEV_HOME}/scf.log</file>
+        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+            <Pattern>%d{yyyy-MM-dd HH:mm:ss} - [%thread] [RequestId:%X{requestId:-}]  - %msg%n%ex{full}</Pattern>
+        </encoder>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <!-- Hourly rollover with size-based indexing -->
+            <fileNamePattern>${DEV_HOME}/scf.%d{yyyy-MM-dd_HH}.%i.log.gz</fileNamePattern>
+            <maxFileSize>15MB</maxFileSize>
+            <!-- Keep 168 hours (7 days) of history -->
+            <!--            <maxHistory>168</maxHistory>-->
+            <!--            <totalSizeCap>5GB</totalSizeCap>-->
+            <cleanHistoryOnStart>true</cleanHistoryOnStart>
+        </rollingPolicy>
+    </appender>
+
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <Pattern>%d{yyyy-MM-dd HH:mm:ss} - [%thread] [RequestId:%X{requestId:-}] - %msg%n</Pattern>
+        </encoder>
+    </appender>
+
+    <!-- Logger for application classes - logs to both console and file -->
+    <logger name="caspco.ir.scf" level="INFO" additivity="false">
+        <appender-ref ref="STDOUT" />
+        <appender-ref ref="FILE-TXN" />
+    </logger>
+
+    <!-- Logger for exceptions - always log to file -->
+    <logger name="caspco.ir.scf.exception" level="ERROR" additivity="false">
+        <appender-ref ref="STDOUT" />
+        <appender-ref ref="FILE-TXN" />
+    </logger>
+
+    <!-- Suppress Spring DispatcherServlet initialization logs -->
+    <logger name="org.springframework.web.servlet.DispatcherServlet" level="OFF" additivity="false">
+        <appender-ref ref="STDOUT" />
+        <appender-ref ref="FILE-TXN" />
+    </logger>
+
+    <!-- Suppress Spring Web context initialization logs -->
+    <logger name="org.springframework.web.context" level="WARN" additivity="false">
+        <appender-ref ref="STDOUT" />
+        <appender-ref ref="FILE-TXN" />
+    </logger>
+
+    <!-- Suppress Spring Boot servlet initialization logs -->
+    <logger name="org.springframework.boot.web.servlet" level="WARN" additivity="false">
+        <appender-ref ref="STDOUT" />
+        <appender-ref ref="FILE-TXN" />
+    </logger>
+
+    <!-- Root logger -->
+    <root level="INFO">
+        <appender-ref ref="FILE-TXN" />
+        <appender-ref ref="STDOUT" />
+    </root>
+</configuration>

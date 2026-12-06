@@ -1,0 +1,2406 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Dastine</title>
+        <!--<SCRIPT LANGUAGE="JavaScript">-->
+        <script src="Dastine/js/Dastine-Config.js?random=<%=DateTime.Now.Ticks.ToString()%>"></script>
+		<script type="text/javascript">
+		    function SelectCertificate() {
+				if(Dastine.isInstalled) {
+					var issuer = document.getElementById('txtSelectCertificateFromWindowsByUIIssuer').value;
+					var keyUsages = document.getElementById('txtSelectCertificateFromWindowsByUIKeyUsages').value;
+					try
+					{
+						Dastine.SelectCertificateFromWindowsByUI(issuer,keyUsages, function(event) {
+							document.getElementById('SelectCertificateFromWindowsByUIResult').value = event.data.Result;						
+						});
+					}
+					catch(e)
+					{
+						alert(e);			
+					}   
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}				
+            }
+            function SelectCertificateFromTokenByUI() {
+				if(Dastine.isInstalled) {
+					var issuer = document.getElementById('txtSelectCertificateFromTokenByUIIssuer').value;
+					var keyUsages = document.getElementById('txtSelectCertificateFromTokenByUIKeyUsages').value;
+					try
+					{
+						Dastine.SelectCertificateFromTokenByUI(issuer,keyUsages, function(event) {
+							document.getElementById('SelectCertificateFromTokenByUIResult').value = event.data.Result;						
+						});
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+            function SelectCertificateFromFileByUI() {
+				if(Dastine.isInstalled) {
+					var issuer = document.getElementById('txtSelectCertificateFromFileByUIIssuer').value;
+					var keyUsages = document.getElementById('txtSelectCertificateFromFileByUIKeyUsages').value;
+					var p12 = document.getElementById('txtSelectCertificateFromFileByUIP12').value;
+					var password = document.getElementById('txtSelectCertificateFromFileByUIPassword').value;
+					try 
+					{
+						Dastine.SelectCertificateFromFileByUI(issuer,keyUsages, p12, password, function(event) {
+							document.getElementById('SelectCertificateFromFileByUIResult').value = event.data.Result;						
+						});
+					}
+					catch (e) {
+						alert(e);
+					}
+ 				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	               
+            }
+            function SelectCertificateFromFileBySubject() {
+				if(Dastine.isInstalled) {
+					var subjectDn = document.getElementById('txtSelectCertificateFromFileBySubjectSubject').value;
+					var issuer = document.getElementById('txtSelectCertificateFromFileBySubjectIssuer').value;
+					var keyUsages = document.getElementById('txtSelectCertificateFromFileBySubjectKeyUsages').value;
+					var p12 = document.getElementById('txtSelectCertificateFromFileBySubjectP12').value;
+					var password = document.getElementById('txtSelectCertificateFromFileBySubjectPassword').value;
+					try 
+					{
+					   Dastine.SelectCertificateFromFileBySubject(subjectDn, issuer,keyUsages, p12, password, function(event) {
+							document.getElementById('SelectCertificateFromFileBySubjectResult').value = event.data.Result;						
+						});
+					}
+					catch (e) {
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}					
+            }
+            function SelectCertificateFromWindowsBySubject() {
+				if(Dastine.isInstalled) {
+					var issuer = document.getElementById('txtSelectCertificateFromWindowsBySubjectIssuer').value;
+					var keyUsages = document.getElementById('txtSelectCertificateFromWindowsBySubjectKeyUsages').value;
+					var subjectDn = document.getElementById('txtSelectCertificateFromWindowsBySubject').value;
+					try
+					{
+						Dastine.SelectCertificateFromWindowsBySubject(subjectDn, issuer,keyUsages, function(event) {
+							document.getElementById('SelectCertificateFromWindowsBySubjectResult').value = event.data.Result;						
+						});
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+            function SelectCertificateFromTokenBySubject() {
+				if(Dastine.isInstalled) {
+					var issuer = document.getElementById('txtSelectCertificateFromTokenBySubjectIssuer').value;
+					var keyUsages = document.getElementById('txtSelectCertificateFromTokenBySubjectKeyUsages').value;
+					var subjectDn = document.getElementById('txtSelectCertificateFromTokenBySubject').value;
+					try
+					{
+						Dastine.SelectCertificateFromTokenBySubject(subjectDn, issuer,keyUsages, function(event) {
+							document.getElementById('SelectCertificateFromTokenBySubjectResult').value = event.data.Result;						
+						});
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+			function SelectCertificateByThumbprint() {
+				if(Dastine.isInstalled) {
+					var thumbprint = document.getElementById('txtSelectCertificateByThumbprint').value;
+					var hashAlg = document.getElementById('hashAlgSelectCertificateByThumbprint').value;
+					try
+					{
+						Dastine.SelectCertificateByThumbprint(thumbprint, hashAlg,function(event) {
+							document.getElementById('SelectCertificateByThumbprintResult').value = event.data.Result;						
+						});
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+            function FindCertificateFromToken() {
+				if(Dastine.isInstalled) {
+                    
+					var issuer = document.getElementById('txtFindCertificateFromTokenIssuer').value;
+                    var keyUsages = document.getElementById('txtFindCertificateFromTokenKeyUsages').value;
+					try
+					{
+						Dastine.FindCertificateFromToken(issuer,keyUsages, function(event) {
+							document.getElementById('FindCertificateFromTokenResult').value = event.data.Result ;						
+						});
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+            function ReadSelectedCertificate() {
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.GetSelectedCertificate(function(event) {
+							document.getElementById('txtCertificateHolder').value = event.data.Result;						
+						});
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+			function GetProviderName() {
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.GetProviderName(function(event) {
+							document.getElementById('GetProviderNameResult').value = event.data.Result;						
+						});
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+            function ListTokens() {
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.ListTokens(function(event) {
+							document.getElementById('ListTokensResult').value = event.data.Result;						
+						});
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+			
+            function GenerateKeyPairAndCertificateRequest() {
+                var subjectDn = document.getElementById('txtSubjectDn').value;
+                var keyLen = document.getElementById('drpKeyLength1').value;
+                var token = document.getElementById('txtTokenName').value;
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.GenerateKeyPairAndCertificateRequest(subjectDn, keyLen, token, function(event) {
+							document.getElementById('GenerateKeyPairAndCertificateRequestResult').value = event.data.Result;						
+						});
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+			function GenerateKeyPairAndCertificateRequestWithSANS() {
+                var subjectDn = document.getElementById('txtSubjectDnSANS').value;
+                var keyLen = document.getElementById('drpKeyLength1SANS').value;
+                var token = document.getElementById('txtTokenNameSANS').value;
+				var upn = document.getElementById('txtUpnSANS').value;
+				var rfc822 = document.getElementById('txtRFC822SANS').value;
+				var dns = document.getElementById('txtDNSSANS').value;
+				var directory = document.getElementById('txtDirectorySANS').value;
+				var uri = document.getElementById('txtURISANS').value;
+				var ip = document.getElementById('txtIPSANS').value;
+				var id = document.getElementById('txtIDSANS').value;
+				
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.GenerateKeyPairAndCertificateRequestWithSANS(subjectDn, keyLen, token,upn,rfc822,dns,directory,uri,ip,id, function(event) {
+							document.getElementById('GenerateKeyPairAndCertificateRequestWithSANSResult').value = event.data.Result;						
+						});
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+			function GenerateKeyPairAndCertificateRequestOnSelectedCertificate() {
+                var subjectDn = document.getElementById('txtGenerateKeyPairAndCertificateRequestOnSelectedCertificateSubjectDn').value;
+                var keyLen = document.getElementById('drpKeyLength2').value;
+                var token = document.getElementById('txtGenerateKeyPairAndCertificateRequestOnSelectedCertificateTokenName').value;
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.GenerateKeyPairAndCertificateRequestOnSelectedCertificate(subjectDn, keyLen, token, function(event) {
+							document.getElementById('GenerateKeyPairAndCertificateRequestOnSelectedCertificateResult').value = event.data.Result;						
+						});
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+			function GenerateCertificateRequestBySelectedCertificate() {   
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.GenerateCertificateRequestBySelectedCertificate(function(event) {
+							document.getElementById('GenerateCertificateRequestBySelectedCertificateResult').value = event.data.Result;						
+						});
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+            function ImportIssuedCertificate() {
+                var rs = document.getElementById('txtImportIssuedCertificate').value;
+				if(Dastine.isInstalled) {
+					try
+					{
+					   Dastine.ImportIssuedCertificate(rs, function(event) {
+							document.getElementById('ImportIssuedCertificateResult').value = event.data.Result;						
+						});
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+			function ImportIssuedCertificateOnSelectedCertificate() {
+                var rs = document.getElementById('txtImportIssuedCertificateOnSelectedCertificate').value;
+				if(Dastine.isInstalled) {
+					try
+					{
+					   Dastine.ImportIssuedCertificateOnSelectedCertificate(rs, function(event) {
+							document.getElementById('ImportIssuedCertificateOnSelectedCertificateResult').value = event.data.Result;						
+						});
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+            function SignMessage() {
+                var data = document.getElementById('txtDatatoSign').value;
+				var hash = document.getElementById('hashAlgSign').value;
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.Sign(data, hash, function(event) {
+							document.getElementById('SignResult').value = event.data.Result;						
+						});                   
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }			
+			function CmsSignWithAttributes() {
+                var data = document.getElementById('txtCmsSignWithAttributesData').value;
+				var AuthenticatedAttributes = document.getElementById('txtCmsSignWithAttributesAuthenticatedAttributes').value;
+				var UnAuthenticatedAttributes = document.getElementById('txtCmsSignWithAttributesUnAuthenticatedAttributes').value;
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.CmsSignWithAttributes(data, AuthenticatedAttributes, UnAuthenticatedAttributes, function(event) {
+							document.getElementById('CmsSignWithAttributesResult').value = event.data.Result;						
+						}); 
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+            function CMSSign() {
+                var data = document.getElementById('txtCMSSign').value;
+				var hash = document.getElementById('hashAlgCMSSign').value;
+				var attach = false;
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.CmsSign(data, attach, function(event) {
+							document.getElementById('CMSSignResult').value = event.data.Result;						
+						},hash); 
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+            function CmsDecrypt() {
+                var cipher = document.getElementById('txtCmsDecrypt').value;
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.CmsDecrypt(cipher, function(event) {
+							document.getElementById('CmsDecryptResult').value = event.data.Result;						
+						}); 
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+            function Decrypt() {
+                var cipher = document.getElementById('txtDecrypt').value;
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.Decrypt(cipher, function(event) {
+							document.getElementById('DecryptResult').value = event.data.Result;						
+						}); 
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+            function Base64ToUnicode() {
+                var base64Str = document.getElementById('txtBase64ToUnicode').value;
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.Base64ToUnicode(base64Str, function(event) {
+							document.getElementById('Base64ToUnicodeResult').value = event.data.Result;						
+						});
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+             }
+            function UnicodeToBase64() {
+                var unicodeStr = document.getElementById('txtUnicodeToBase64').value;
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.UnicodeToBase64(unicodeStr, function(event) {
+							document.getElementById('UnicodeToBase64Result').value = event.data.Result;						
+						});
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+            function RemoveSelectedCertificate() {
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.RemoveSelectedCertificate(function(event) {
+							document.getElementById('RemoveSelectedCertificateResult').value = event.data.Result;						
+						}); 
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+             }
+            function RemoveGeneratedKeyPair() {
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.RemoveGeneratedKeyPair(function(event) {
+							document.getElementById('RemoveGeneratedKeyPairResult').value = event.data.Result;						
+						}); 
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+            function GetVersion() {
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.GetVersion(function(event) {
+							document.getElementById('GetVersionResult').value = event.data.Result;						
+						}); 
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+            function SetTokenRemoveEvent() {
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.SetTokenRemoveEvent(function(event) {
+							document.getElementById('SetTokenRemoveEventResult').value = event.data.Result;						
+						}, function(event) {
+							TokenRemoveHandler();// = event.data.Result;						
+						}); 
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+            function SetTokenInsertEvent() {
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.SetTokenInsertEvent(function(event) {
+							document.getElementById('SetTokenInsertEventResult').value = event.data.Result;						
+						}, function(event) {
+							TokenInsertHandler();// = event.data.Result;	
+						}); 
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+            function TokenRemoveHandler() 
+            {
+                alert ("Token removed!");
+            }
+	
+            function TokenInsertHandler() 
+            {
+                alert ("Token inserted!");
+            }
+			function SetAdminKey() {
+                var adminKey = document.getElementById('txtSetAdminKey').value;
+				var token = document.getElementById('txtSetAdminKeyTokenName').value;
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.SetAdminKey(adminKey, token, function(event) {
+							document.getElementById('SetAdminKeyResult').value = event.data.Result;						
+						}); 
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+			function ChangePIN() {
+                var token = document.getElementById('txtChangePIN').value;
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.ChangePIN(token, function(event) {
+							document.getElementById('ChangePINResult').value = event.data.Result;						
+						}); 
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+			function SetPIN() {
+                var pin = document.getElementById('txtSetPIN').value;
+				var token = document.getElementById('txtSetPINTokenName').value;
+				if(Dastine.isInstalled) {
+					try
+					{
+						 Dastine.SetPIN(pin, token, function(event) {
+							document.getElementById('SetPINResult').value = event.data.Result;						
+						}); 
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+            function Reset() 
+            {
+				if(Dastine.isInstalled) {
+					try
+					{
+						 Dastine.Reset(function(event) {
+							document.getElementById('ResetResult').value = event.data.Result;						
+						}); 
+					}
+					catch(e)
+					{
+						alert(e);
+					}	
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+			function ReadSignatureImage() 
+            {
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.ReadSignatureImage(function(event) {
+							document.getElementById('ReadSignatureImageResult').value = event.data.Result;						
+						}); 
+					}
+					catch(e)
+					{
+						alert(e);
+					}	
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+			function ReadFingerprintImage() 
+            {
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.ReadFingerprintImage(function(event) {
+							document.getElementById('ReadFingerprintImageResult').value = event.data.Result;						
+						}); 
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}					
+            }
+			function ReadFaceImage() 
+            {
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.ReadFaceImage(function(event) {
+							document.getElementById('ReadFaceImageResult').value = event.data.Result;						
+						}); 
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}					
+            }
+			function ReadValidationData() 
+            {
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.ReadValidationData(function(event) {
+							document.getElementById('ReadValidationDataResult').value = event.data.Result;						
+						}); 
+					}
+					catch(e)
+					{
+						alert(e);
+					}	
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+			function ReadPrintedData() 
+            {
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.ReadPrintedData(function(event) {
+							document.getElementById('ReadPrintedDataResult').value = event.data.Result;						
+						}); 
+					}
+					catch(e)
+					{
+						alert(e);
+					}	
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+			function ImportCertificateFromFileToToken() {
+                var p12 = document.getElementById('txtImportCertificateFromFileToTokenP12').value;
+				var pass = document.getElementById('txtImportCertificateFromFileToTokenPassword').value;
+				var token = document.getElementById('txtImportCertificateFromFileToTokenTokenName').value;
+				var keyContainer = document.getElementById('txtImportCertificateFromFileToTokenKeyContainer').value;
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.ImportCertificateFromFileToToken(p12, pass, token, keyContainer, function(event) {
+							document.getElementById('ImportCertificateFromFileToTokenResult').value = event.data.Result;						
+						}); 
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+			function UnblockPIN() {
+                var token = document.getElementById('txtUnblockPINTokenName').value;
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.UnblockPIN(token, function(event) {
+							document.getElementById('UnblockPINResult').value = event.data.Result;						
+						}); 
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+			function ReadSerialNumber() 
+            {
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.ReadSerialNumber(function(event) {
+							document.getElementById('ReadSerialNumberResult').value = event.data.Result;						
+						}); 
+					}
+					catch(e)
+					{
+						alert(e);
+					}	
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+			function ReadIDinCardsSerialNumber() 
+            {
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.ReadIDinCardsSerialNumber(function(event) {
+							document.getElementById('ReadIDinCardsSerialNumberResult').value = event.data.Result;						
+						}); 
+					}
+					catch(e)
+					{
+						alert(e);
+					}	
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+			function SetIDinCard() {
+                var serialNumber = document.getElementById('txtSetIDinCardSerialNumber').value;
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.SetIDinCard(serialNumber, function(event) {
+							document.getElementById('SetIDinCardResult').value = event.data.Result;						
+						}); 
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+			function SetIDinCardIndexForIssuance() {
+                var index = document.getElementById('txtSetIDinCardIndexForIssuanceIndex').value;
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.SetIDinCardIndexForIssuance(index, function(event) {
+							document.getElementById('SetIDinCardIndexForIssuanceResult').value = event.data.Result;						
+						}); 
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+			function ReadExtendedPrintedData() 
+            {
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.ReadExtendedPrintedData(function(event) {
+							document.getElementById('ReadExtendedPrintedDataResult').value = event.data.Result;						
+						}); 
+					}
+					catch(e)
+					{
+						alert(e);
+					}	
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+			function ReadCustomField() {
+                var index = document.getElementById('txtReadCustomFieldIndex').value;
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.ReadCustomField(index, function(event) {
+							document.getElementById('ReadCustomFieldResult').value = event.data.Result;						
+						}); 
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+            function CaptureFingerPrint() {
+				if(Dastine.isInstalled) {
+                    var scannername = document.getElementById('CaptureFingerPrintScannerName').value;
+					try
+					{
+						Dastine.CaptureFingerPrint(scannername, function(event) {
+							document.getElementById('CaptureFingerPrintResult').value = event.data.Result;						
+						});
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+            function GetFingerPrintScannerSupportedDevices() {
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.GetFingerPrintScannerSupportedDevices(function(event) {
+							document.getElementById('GetFingerPrintScannerSupportedDevicesResult').value = event.data.Result;						
+						});
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+			function CheckUpdate() {
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.CheckUpdate(function(event) {
+							document.getElementById('CheckUpdateResult').value = event.data.Result;						
+						});
+					}
+					catch(e)
+					{
+						alert(e);			
+					}   
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}				
+            }
+            function InstallUpdate() {
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.InstallUpdate(function(event) {
+							document.getElementById('InstallUpdateResult').value = event.data.Result;						
+						});
+					}
+					catch(e)
+					{
+						alert(e);			
+					}   
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}				
+            }
+			function NIDGetFingerIndex() {
+				if(Dastine.isInstalled) {
+					var cardReader = document.getElementById('txtNIDGetFingerIndexCardReader').value;
+
+					try
+					{
+						Dastine.NIDGetFingerIndex(cardReader,function(event) {
+							document.getElementById('NIDGetFingerIndexResult').value = event.data.Result;						
+						});
+					}
+					catch(e)
+					{
+						alert(e);			
+					}   
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}				
+            }
+			function NIDAuthenticateByPIN() {
+				if(Dastine.isInstalled) {
+					var cardReader = document.getElementById('txtNIDAuthenticateByPINCardReader').value;
+					try
+					{
+						Dastine.NIDAuthenticateByPIN(cardReader,function(event) {
+							document.getElementById('NIDAuthenticateByPINResult').value = event.data.Result;						
+						});
+					}
+					catch(e)
+					{
+						alert(e);			
+					}   
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}				
+            }
+			function NIDAuthenticateByFingerUI() {
+				if(Dastine.isInstalled) {
+					var cardReader = document.getElementById('txtNIDAuthenticateByFingerUICardReader').value;
+					try
+					{
+						Dastine.NIDAuthenticateByFingerUI(cardReader,function(event) {
+							document.getElementById('NIDAuthenticateByFingerUIResult').value = event.data.Result;						
+						});
+					}
+					catch(e)
+					{
+						alert(e);			
+					}   
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}				
+            }
+			function NIDAuthenticateByFinger() {
+				if(Dastine.isInstalled) {
+					var cardReader = document.getElementById('txtNIDAuthenticateByFingerCardReader').value;
+					var index = document.getElementById('txtNIDAuthenticateByFingerIndex').value;
+					var imageData = document.getElementById('txtNIDAuthenticateByFingerImageData').value;
+					var imageWidth = document.getElementById('txtNIDAuthenticateByFingerImageWidth').value;
+					var imageHeight = document.getElementById('txtNIDAuthenticateByFingerImageHeight').value;
+					var imageResolution = document.getElementById('txtNIDAuthenticateByFingerImageResolution').value;
+					try
+					{
+						Dastine.NIDAuthenticateByFinger(cardReader,index,imageData,imageWidth,imageHeight,imageResolution,function(event) {
+							document.getElementById('NIDAuthenticateByFingerResult').value = event.data.Result;						
+						});
+					}
+					catch(e)
+					{
+						alert(e);			
+					}   
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}				
+            }
+			function NIDSign() {
+				if(Dastine.isInstalled) {
+					var cardReader = document.getElementById('txtNIDSignCardReader').value;
+					var data = document.getElementById('txtNIDSignData').value;
+					try
+					{
+						Dastine.NIDSign(cardReader,data,function(event) {
+							document.getElementById('NIDSignResult').value = event.data.Result;						
+						});
+					}
+					catch(e)
+					{
+						alert(e);			
+					}   
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}				
+            }
+			function NIDChangePIN() {
+				if(Dastine.isInstalled) {
+					var cardReader = document.getElementById('txtNIDChangePINCardReader').value;
+					var pinType = document.getElementById('NIDChangePINType').value;
+					var oldPIN = document.getElementById('txtNIDChangePINOldPIN').value;
+					var newPIN = document.getElementById('txtNIDChangePINNewPIN').value;
+					try
+					{
+						Dastine.NIDChangePIN(cardReader,pinType, oldPIN, newPIN, function(event) {
+							document.getElementById('NIDChangePINResult').value = event.data.Result;						
+						});
+					}
+					catch(e)
+					{
+						alert(e);			
+					}   
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}				
+            }
+			function NIDUnblockPIN() {
+				if(Dastine.isInstalled) {
+					var cardReader = document.getElementById('txtNIDUnblockPINCardReader').value;
+					var pinType = document.getElementById('NIDUnblockPINType').value;
+					try
+					{
+						Dastine.NIDUnblockPIN(cardReader,pinType,function(event) {
+							document.getElementById('NIDUnblockPINResult').value = event.data.Result;						
+						});
+					}
+					catch(e)
+					{
+						alert(e);			
+					}   
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}				
+            }
+			function NIDSetDSAuthToken() {
+				if(Dastine.isInstalled) {
+					var token = document.getElementById('txtNIDSetDSAuthToken').value;
+					try
+					{
+						Dastine.NIDSetDSAuthToken(token,function(event) {
+							document.getElementById('NIDSetDSAuthTokenResult').value = event.data.Result;						
+						});
+					}
+					catch(e)
+					{
+						alert(e);			
+					}   
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}				
+            }
+			function SetPINGuide() {
+                var pinGuide = document.getElementById('txtSetPINGuide').value;
+				if(Dastine.isInstalled) {
+					try
+					{
+						Dastine.SetPINGuide(pinGuide, function(event) {
+							document.getElementById('SetPINGuideResult').value = event.data.Result;						
+						}); 
+					}
+					catch(e)
+					{
+						alert(e);
+					}
+				}else {
+				if(Dastine.errorMessage == 'DASTINE_NOT_INSTALLED')
+					alert(Dastine.errorMessage + '\n Get it from:\n' + DastineConfig.hostDownloadLink);			
+				else
+					alert(Dastine.errorMessage );						
+				}	
+            }
+			function SetPort() {
+                var port = document.getElementById('txtSetPort').value;
+				var portSSL = document.getElementById('txtSetPortSSL').value;
+				try
+				{
+					document.getElementById('SetPortResult').value =DastineSetPort(port,portSSL); 					
+				}
+				catch(e)
+				{
+					alert(e);
+				}
+            }
+			function Initialize() {
+				try
+				{					
+					document.getElementById('InitializeResult').value = DastineInitialize();
+				}
+				catch(e)
+				{
+					alert(e);
+				}
+            }
+
+			
+			
+		</script>
+    </head>
+
+    <body>
+		<div class="webstore-button" onclick='chrome.webstore.install("", successCallback, failureCallback)' id="install-button"></div>
+
+		<script src="Dastine/js/Dastine.js">
+		</script>
+		<script for="DastineNC" event="TokenRemoveHandler()" language="javascript">
+			function DastineNC::TokenRemoveHandler() 
+			{
+				TokenRemoveHandler() ;
+			}
+		</script>
+		<center>
+			Dastine  - A Middleware to communicate with token
+			<p id="demo"></p>
+		</center>
+		<table align="center" cellpadding="4" cellspacing="4" class="style1" dir="ltr" border="1" width="90%">     
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">SelectCertificateFromWindowsByUI()</label>
+					<br />
+					<br />
+					<label for="longmessage">IssuerDn:</label>
+					&nbsp;&nbsp;&nbsp;
+					<textarea id="txtSelectCertificateFromWindowsByUIIssuer" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<label for="longmessage">KeyUsages:</label>
+					&nbsp;
+					<textarea id="txtSelectCertificateFromWindowsByUIKeyUsages" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<input id="GetCertificateFromTokenByUI0" value="SelectCertificateFromWindowsByUI" type="button" onclick="try{SelectCertificate()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="SelectCertificateFromWindowsByUIResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">SelectCertificateFromTokenByUI()</label>
+					<br />
+					<br />
+					<label for="longmessage">IssuerDn:</label>
+					&nbsp;&nbsp;&nbsp;
+					<textarea id="txtSelectCertificateFromTokenByUIIssuer" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<label for="longmessage">KeyUsages:</label>
+					&nbsp;
+					<textarea id="txtSelectCertificateFromTokenByUIKeyUsages" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<input id="btnSelectCertificateFromTokenByUI" value="SelectCertificateFromTokenByUI" type="button" onclick="try{SelectCertificateFromTokenByUI()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="SelectCertificateFromTokenByUIResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">SelectCertificateFromFileByUI()</label>
+					<br />
+					<br />
+					<label for="longmessage">IssuerDn:</label>
+					&nbsp;&nbsp;&nbsp;
+					<textarea id="txtSelectCertificateFromFileByUIIssuer" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<label for="longmessage">KeyUsages:</label>
+					&nbsp;
+					<textarea id="txtSelectCertificateFromFileByUIKeyUsages" rows="1" cols="60">Client_Authentication</textarea>
+					<br />
+					<br />
+					<label for="longmessage">p12:</label>
+					&nbsp;&nbsp;&nbsp;
+					<textarea id="txtSelectCertificateFromFileByUIP12" rows="1" cols="60">MIACAQMwgAYJKoZIhvcNAQcBoIAkgASCA+gwgDCABgkqhkiG9w0BBwGggCSABIIDFzCCAxMwggMPBgsqhkiG9w0BDAoBAqCCArIwggKuMCgGCiqGSIb3DQEMAQMwGgQU+rAVWUR5kDotLuq870UL20YBw8YCAgQABIICgI9CLOSWOJBzRVRAU87hG0XajhlppbkwWpcCa9MRcqMmMnpfkCcqxfuEHLmNYqDbxmFvtTkaJv+VxxBy33uD3jaRZR6xyY6ksL2QnTjGM/Vw/w55+UzezCyYT2EJqpyr6lFfuq8ptaTqVWdYV4LiWpGU1gYo+wpi/yRZ44wF33owJveDfsjjazLZhtznlNbnuUMkh8D/vfq8k5KmVB492pgv/TrYnrKWGzsl/fOUefAEjKWSv22Ccc8qYPgvaIhEyBG1j0EIdph2H2nGUnJdJSdxXfDbljHRoX8Q1ZTWPjz0+7UuvT5vXHgiLtyQ4aB3oPK0SbI094srcc3357nHUFK7Ugi2zZVESQ4MVa6j6ulznBBKqCp7jMRN2BVfEzj6gXnIZD655bdJ1ikUNdLwfaBtzHNxD3eTxTDZ+9Rz/OaSQ4e1PALcb4rBoMV7MGP8fvZBuM5hNOkMaU1V53J2PAOfG540z2N6sR2OW8LkJFdG+NF/EDLeGEzfNfcbe661HWeTkwRjO1fMAE6QLwuMcxdHx6qE02Qm1htixL4HeBbk5PSXDeWukLBM9fhzWU6hFIU5P2ZLOhdf/rB2logB2+TOqAFVvLPeMXm8v2iE0vWhoU/Bi51qtHt/xHlw8jsm3QUdUgG05+eRH1+7Btg/qTT0U42YgrC+QUYB2gSp+m8OQu1HjBarU4thm4FuZ95oJW1a3T5uK+FRvAaKrbpmv74QUqUBdULmYyjTz6CgDvNzNTXIrrBAvtYA1UY899MWwJYA4KjjNJ5NV778XGgjHQI1SH1boBQK+J2gUU4SHeK6kD3HEZB+8AAkbU2l1/yd3S5QTg3+WDVEfy0isL/QFI8xSjAjBgkqhkiG9w0BCRQxFh4UAFMAdQBwAGUAcgBBAGQAbQBpAG4wIwYJKoZIhvcNAQkVMRYEFCA9H8sRvdrcjAfcsxWwghRN0G5KAAAAAAAAMIAGCSqGSIb3DQEHBqCAMIACAQAwgAYJKoZIhvcNAQcBMCgGCiqGSIb3DQEMAQYwGgQUROrbh5WH4quk6eDhMknofkk/7BoCAgQAoIAEggPoipnzFmy25p77gXw3V3KksWU4c8VAdnl5Leewy4q+Xo/VgFnvAM269LjMTs8/iZEFH74snTbv/AmaZorgmnSqCYMQ4a0gIEM+s6cruSZkL1wsrCdXeQCITl8b2e2LJ3c4BzqQBIID6L5BaU24k+v9eFWpyKY/TmyloKYkjNenMx3KufrZ7Pbp3n0ZBYSBNTDGL26bGJ8XBzCKqzN+uBTDuhgVtGZ9t7EbkKK2077q//NUnpFVVG9fvMpU01wSD9aZix2WUE3bxK8IpY1LzaPcSkCRUonHkymGH4tJzlCRel4g8nwvqaZlY1G0QSwubRNttrPlqvJJcHSGMgQUpvIxQroremCr2eVwMEL3ZC7i1tH/Ky1s63QDHuId0k6duivWnXZ20yMYI5pccbiBxBg4y33PVharWJzF7LIp5Yz5dS0JHRamlqzwhRXTRB+SiKVjmOhl1QMBDl02lowwMWoAxeesKrRP9D++Bm3b0NYZlmAD8vm5A10jcu5v1conT7UsvnYpIKPmhT1p2051ydhxo9wtgecAD8rgMGbHCxVJ+YnI7SmWgkFtclxuBMQ8OaLEAZY7+Q5W53Yn5OpcrmztTJietP7+qIcu9eR1SARhjUiDoXa6uBXXI2rf7CxDbtsn1MsJ2eIA1iXohwmRZCBgFz3MfPglp3OwF+Wq2wyoeH0nzf0Xb/b7XQmH+1JHST0bVxVTEtxDtqVBz3tCkO+gYhIP7bd7wmEBNLh9FfUOasUXA50YTiC269dLHxscNPYNwSX/IYFBslmgHnRTyDZkxZ5bnYnFxJ5CGgZiJepE4y31LnjreRcaZ6UZiDh8WSvyVcohiLOd+u44JJTDJtZmSXzvtE3yF+Y+MX7L/rXH3eEq4oSc077Ea4XfwVkK7mjVAHk9eC86D29fti/UD4GBMTQYp5c/I/kkZ+oqe5fXMS6hyEZFXDfSnDl6Q8IA0tsqLx4V903/OPYzzf+b6cEVEyGMjig4h+SasxidKb06i50XxbUAOlMOurz3Ag8zaU3B5P7REzmkSD1md4+OqzFm9xaefNdSL5GEovZ6ti2G2WT9UF8dVivTuUrLaOnaPklFtFAye+SRL1SbwW/PvMDHn4WsNvUO3zSeJojHqSbjX6tLPhh4f30s/SkGtvSwL26AZJM/TCfUpmdziAgu6jAiPEU4urn3+uh/uADMdMUKRsURqeY/rtaGMYCynW0tRyGvytfv6TjrSfiIBDPV74tF07xSzwUpx3+Dd1aNrGWbW4OomTZu0dMff7z11xQNC2CCUZS1wsFa/I6dNyfOlSuixjNIN5kKL84LCxW8aq98GD5y75RRtoKO64Gl1yMEggKgZPZ/LgpstfksfpO8qpEWU4I28ickC8pbewFlJxFTaQQK4lus1Tx6d0rH96aBqTJEhzFvuNxSwWAyqlIzcRseU788DGnhhwLdmPIAzC8e2p3PnjapEL16f8Kx8BBJsEAEggJNyJfoL7C3+2THQqhg09NPXJ8KfWMVieB8DfYCmY2LV+UzKFtN554Vxxtxn3U+eI6KEUeCDQkZouG7iYfYF0qLcNjh2/tIWPE5qkNabAInMuJxC31Pkr8ajwl11R8RYOmKfXc/goeITW5o7GuEf2t4aKZ1AwfuED+UliaLRitxiISSZBc0WBwcyNV3m6VFMryW82f4QnMg1ZETCmlEgPMahToY24GMmlnJM4rb5U1cUSxkAGtZpiKvMy3Aa+qTR6Iut5fR2dXAmUyl2bFwnToLJYdBA1FYKYwS5LkW2olAbp4uxkA6D3tO78GQzY+lzATlH76QuOHJVrK/0LUeOJ1KOnF3+WMErGSM3BGv6w4sc0PPLKNmDdVWauUiLV59RHsPl7mSiSOK7AQrRUGyzg9tb9eq/gTnjQcj0E99Yvuy5hBrX5KSMQ2QfsktUBmrjNN2mjNfKbGCvk1lnU1JkxWPz9z6AExNsm3Zaq0kR7p7vsPjlKZtIjBrX8BHW4XZCfp/jNQfLWpAMaPfF2zBqEPHCXiPqOwZas52Xbp4fDNutDUXUCyrOKUX7miSzljlcVixGg3hXArC7TdubTMbct2nZyHc6D7B/BPH+0tdtZnuVikQh6igcuWG1If5dX8lGMT2gy1FaC17sABUwkVis68ABkykDdIE1DP3j/uayFDLF368kpEOlY60NFGy3HH6hQYzJ62g0ZA6hZSz7PlbhpRDji0uokwYMzZkBE5GSLc/u3K61MP++Zg34riZBBcowAC0uAAAAAAAAAAAAAAAAAAAAAAAADA9MCEwCQYFKw4DAhoFAAQUE56Ryw8ag82d2JzNSJmM5TanbhsEFFedIEpzYvLVau286dT3fsltAelhAgIEAAAA</textarea>
+					<br />
+					<br />
+					<label for="longmessage">password:</label>
+					&nbsp;&nbsp;&nbsp;
+					<textarea id="txtSelectCertificateFromFileByUIPassword" rows="1" cols="60">ejbca</textarea>
+					<br />
+					<br />
+					<input id="btnSelectCertificateFromFileByUI" value="SelectCertificateFromFileByUI" type="button" onclick="try{SelectCertificateFromFileByUI()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="SelectCertificateFromFileByUIResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">SelectCertificateFromWindowsBySubject(String subject)</label>
+					<br />
+					<br />
+					<label for="longmessage">SubjectDN:</label>
+					&nbsp;&nbsp;&nbsp;
+					<textarea id="txtSelectCertificateFromWindowsBySubject" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<label for="longmessage">IssuerDn:</label>
+					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+					<textarea id="txtSelectCertificateFromWindowsBySubjectIssuer" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<label for="longmessage">KeyUsages:</label>
+					&nbsp;&nbsp;
+					<textarea id="txtSelectCertificateFromWindowsBySubjectKeyUsages" rows="1" cols="60"></textarea>
+					<br />
+					<br />   <input id="btnSelectCertificateFromWindowsBySubject" value="SelectCertificateFromWindowsBySubject" type="button" onclick="try{SelectCertificateFromWindowsBySubject()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="SelectCertificateFromWindowsBySubjectResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">SelectCertificateFromTokenBySubject(String subject)</label>
+					<br />
+					<br />
+					<label for="longmessage">SubjectDN:</label>
+					&nbsp;&nbsp;&nbsp;
+					<textarea id="txtSelectCertificateFromTokenBySubject" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<label for="longmessage">IssuerDn:</label>
+					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+					<textarea id="txtSelectCertificateFromTokenBySubjectIssuer" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<label for="longmessage">KeyUsages:</label>
+					&nbsp;&nbsp;
+					<textarea id="txtSelectCertificateFromTokenBySubjectKeyUsages" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<input id="btnSelectCertificateFromTokenBySubject" value="SelectCertificateFromTokenBySubject" type="button" onclick="try{SelectCertificateFromTokenBySubject()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="SelectCertificateFromTokenBySubjectResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">SelectCertificateFromFileBySubject()</label>
+					 <br />
+					<br />
+					<label for="longmessage">SubjectDN:</label>
+					&nbsp;&nbsp;&nbsp;
+					<textarea id="txtSelectCertificateFromFileBySubjectSubject" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<label for="longmessage">IssuerDn:</label>
+					&nbsp;&nbsp;&nbsp;
+					<textarea id="txtSelectCertificateFromFileBySubjectIssuer" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<label for="longmessage">KeyUsages:</label>
+					&nbsp;
+					<textarea id="txtSelectCertificateFromFileBySubjectKeyUsages" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<label for="longmessage">p12:</label>
+					&nbsp;&nbsp;&nbsp;
+					<textarea id="txtSelectCertificateFromFileBySubjectP12" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<label for="longmessage">password:</label>
+					&nbsp;&nbsp;&nbsp;
+					<textarea id="txtSelectCertificateFromFileBySubjectPassword" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<input id="btnSelectCertificateFromFileBySubject" value="SelectCertificateFromFileBySubject" type="button" onclick="try{SelectCertificateFromFileBySubject()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="SelectCertificateFromFileBySubjectResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">SelectCertificateByThumbprint()</label>
+					<br />
+					<br />
+					<label for="longmessage">B64 Thumbprint:</label>
+					&nbsp;&nbsp;&nbsp;
+					<textarea id="txtSelectCertificateByThumbprint" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<label for="longmessage">Hash Algorithm:</label>
+					&nbsp;&nbsp;&nbsp;
+					<select id="hashAlgSelectCertificateByThumbprint"> 
+						<option selected="selected" value="SHA1">SHA1</option>
+					</select><br />
+					<br />
+					<input id="btnSelectCertificateByThumbprint" value="SelectCertificateByThumbprint" type="button" onclick="try{SelectCertificateByThumbprint()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="SelectCertificateByThumbprintResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">FindCertificate()</label>
+					<br />
+					<br />
+					<label for="longmessage">IssuerDn:</label>
+					&nbsp;&nbsp;&nbsp;
+					<textarea id="txtFindCertificateFromTokenIssuer" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<label for="longmessage">KeyUsages:</label>
+					&nbsp;
+					<textarea id="txtFindCertificateFromTokenKeyUsages" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<input id="btnFindCertificateFromToken" value="FindCertificateFromToken" type="button" onclick="try{FindCertificateFromToken()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="FindCertificateFromTokenResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">String GetSelectedCertificate()</label>
+					<br />
+					<br />
+					<textarea id="txtCertificateHolder" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<input id="btnGetSelectedCertificate" value="ReadSelectedCertificate" type="button" onclick="try{ReadSelectedCertificate()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="GetSelectedCertificateResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">String GetProviderName()</label>
+					<br />
+					<br />
+					<input id="btnGetProviderName" value="GetProviderName" type="button" onclick="try{GetProviderName()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="GetProviderNameResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">String Sign()</label>
+					<br />
+					<br />
+					<label for="longmessage">Data to sign: </label>
+					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;
+					<textarea id="txtDatatoSign" rows="1" cols="60"></textarea>
+					<br />
+					<label for="longmessage">Hash Algorithm:</label>
+					&nbsp;&nbsp;&nbsp;
+					<select id="hashAlgSign"> 
+						<option selected="selected" value="SHA1">SHA1</option>
+						<option value="SHA256">SHA256</option>
+						<option value="SHA384">SHA384</option>
+						<option value="SHA512">SHA512</option>
+					</select><br />
+					<br />
+					<input id="btnSign" value="SignMessage" type="button" onclick="try{SignMessage()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="SignResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">ListTokens()</label>
+					<br />
+					<br />
+					<input id="ListTokens" value="ListTokens" type="button" onclick="try{ListTokens()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="ListTokensResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">String GenerateKeyPairAndCertificateRequest(String subjectDN, String keyLength, String tokenName)</label>
+					<br />
+					<br />
+					<label for="longmessage">SubjectDN:</label>
+					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;
+					<textarea id="txtSubjectDn" rows="1" cols="60"></textarea>
+					<br />
+					<label for="longmessage">Key Length:</label>
+					&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; 
+					<select id="drpKeyLength1" name="D1" runat="server"> 
+						<option selected="selected" value="1024">1024</option>
+						<option value="2048">2048</option>
+					</select><br />
+					<label for="longmessage">Token Name:</label>
+					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+					<textarea id="txtTokenName" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					&nbsp;&nbsp;&nbsp;<br />
+					<br />
+					&nbsp;
+					<input id="btnCompletelyGenerateCertificate" value="GenerateKeyPairAndCertificateRequest" type="button" onclick="try{GenerateKeyPairAndCertificateRequest()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="GenerateKeyPairAndCertificateRequestResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">String GenerateKeyPairAndCertificateRequestWithSANS(String subjectDN, String keyLength, String tokenName,string UPN,string RFC822_NAME,string DNS_NAME,string URI,string DIRECTORY_NAME,string IP_ADDRESS,string REGISTERED_ID)</label>
+					<br />
+					<br />
+					<label for="longmessage">SubjectDN:</label>
+					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;
+					<textarea id="txtSubjectDnSANS" rows="1" cols="60"></textarea>
+					<br />
+					<label for="longmessage">Key Length:</label>
+					&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; 
+					<select id="drpKeyLength1SANS" name="D1" runat="server"> 
+						<option selected="selected" value="1024">1024</option>
+						<option value="2048">2048</option>
+					</select><br />
+					<label for="longmessage">Token Name:</label>
+					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+					<textarea id="txtTokenNameSANS" rows="1" cols="60"></textarea>
+					<br />
+					<label for="longmessage">UPN:</label>
+					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;
+					<textarea id="txtUpnSANS" rows="1" cols="60"></textarea>
+					<br />
+					<label for="longmessage">RFC822_NAME:</label>
+					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;
+					<textarea id="txtRFC822SANS" rows="1" cols="60"></textarea>
+					<br />
+					<label for="longmessage">DNS_NAME:</label>
+					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;
+					<textarea id="txtDNSSANS" rows="1" cols="60"></textarea>
+					<br />
+					<label for="longmessage">URI:</label>
+					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;
+					<textarea id="txtURISANS" rows="1" cols="60"></textarea>
+					<br />
+					<label for="longmessage">DIRECTORY_NAME:</label>
+					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;
+					<textarea id="txtDirectorySANS" rows="1" cols="60">NOT SUPPORTED</textarea>
+					<br />
+					<label for="longmessage">IP_ADDRESS:</label>
+					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;
+					<textarea id="txtIPSANS" rows="1" cols="60">NOT SUPPORTED</textarea>
+					<br />
+					<label for="longmessage">REGISTERED_ID:</label>
+					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;
+					<textarea id="txtIDSANS" rows="1" cols="60">NOT SUPPORTED</textarea>
+					<br />
+					<br />
+					&nbsp;&nbsp;&nbsp;<br />
+					<br />
+					&nbsp;
+					<input id="btnCompletelyGenerateCertificateWithSANS" value="GenerateKeyPairAndCertificateRequestWithSANS" type="button" onclick="try{GenerateKeyPairAndCertificateRequestWithSANS()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="GenerateKeyPairAndCertificateRequestWithSANSResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">String GenerateKeyPairAndCertificateRequestOnSelectedCertificate(String subjectDN, String keyLength, String tokenName)</label>
+					<br />
+					<br />
+					<label for="longmessage">SubjectDN:</label>
+					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;
+					<textarea id="txtGenerateKeyPairAndCertificateRequestOnSelectedCertificateSubjectDn" rows="1" cols="60"></textarea>
+					<br />
+					<label for="longmessage">Key Length:</label>
+					&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; 
+					<select id="drpKeyLength2" name="D1" runat="server"> 
+						<option selected="selected" value="1024">1024</option>
+						<option value="2048">2048</option>
+					</select><br />
+					<label for="longmessage">Token Name:</label>
+					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+					<textarea id="txtGenerateKeyPairAndCertificateRequestOnSelectedCertificateTokenName" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					&nbsp;&nbsp;&nbsp;<br />
+					<br />
+					&nbsp;
+					<input id="btnCompletelyGenerateCertificateOnSelectedCertificate" value="GenerateKeyPairAndCertificateRequestOnSelectedCertificate" type="button" onclick="try{GenerateKeyPairAndCertificateRequestOnSelectedCertificate()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="GenerateKeyPairAndCertificateRequestOnSelectedCertificateResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">String GenerateCertificateRequestBySelectedCertificate()</label>
+					<br />
+					<br />
+					&nbsp;
+					<input id="btnCompletelyGenerateCertificateRequestBySelectedCertificate" value="GenerateCertificateRequestBySelectedCertificate" type="button" onclick="try{GenerateCertificateRequestBySelectedCertificate()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="GenerateCertificateRequestBySelectedCertificateResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">ImportIssuedCertificate(String certificate)</label>
+					<br />
+					<br />
+					<label for="longmessage">B64 Certificate:</label>
+					&nbsp;&nbsp;
+					<textarea id="txtImportIssuedCertificate" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<input id="btnImportIssuedCertificate" value="ImportIssuedCertificate" type="button" onclick="try{ImportIssuedCertificate()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="ImportIssuedCertificateResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">ImportIssuedCertificateOnSelectedCertificate(String certificate)</label>
+					<br />
+					<br />
+					<label for="longmessage">B64 Certificate:</label>
+					&nbsp;&nbsp;
+					<textarea id="txtImportIssuedCertificateOnSelectedCertificate" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<input id="btnImportIssuedCertificateOnSelectedCertificate" value="ImportIssuedCertificateOnSelectedCertificate" type="button" onclick="try{ImportIssuedCertificateOnSelectedCertificate()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="ImportIssuedCertificateOnSelectedCertificateResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">B64String CMSSign()</label>
+					<br />
+					<br />
+					<label for="longmessage">Data to sign: </label>
+					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;
+					<textarea id="txtCMSSign" rows="1" cols="60"></textarea>
+					<br />
+					<label for="longmessage">Hash Algorithm:</label>
+					&nbsp;&nbsp;&nbsp;
+					<select id="hashAlgCMSSign"> 
+						<option selected="selected" value="SHA1">SHA1</option>
+						<option value="SHA256">SHA256</option>
+						<option value="SHA384">SHA384</option>
+						<option value="SHA512">SHA512</option>
+						<!--<option value="SHA256">SHA256</option>-->
+					</select><br />
+					<br />
+					<input id="btnCMSSign" value="CMSSign" type="button" onclick="try{CMSSign()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="CMSSignResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			 <tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">B64String CmsSignWithAttributes()</label>
+					<br />
+					<br />
+					<label for="longmessage">Data to sign or cms to add sign: </label>
+					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;
+					<textarea id="txtCmsSignWithAttributesData" rows="1" cols="60"></textarea>
+					<br />
+					<label for="longmessage">AuthenticatedAttributes: </label>
+					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;
+					<textarea id="txtCmsSignWithAttributesAuthenticatedAttributes" rows="1" cols="60">Time=2017-04-02 02:15:36</textarea>
+					<br />
+					<label for="longmessage">UnAuthenticatedAttributes: </label>
+					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;
+					<textarea id="txtCmsSignWithAttributesUnAuthenticatedAttributes" rows="1" cols="60"></textarea>
+					<br />
+					<input id="btnCmsSignWithAttributes" value="CmsSignWithAttributes" type="button" onclick="try{CmsSignWithAttributes()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="CmsSignWithAttributesResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">String CmsDecrypt()</label>
+					<br />
+					<br />
+					<label for="longmessage">Data to Decrypt: </label>
+					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;
+					<textarea id="txtCmsDecrypt" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<input id="btnCmsDecrypt" value="CmsDecrypt" type="button" onclick="try{CmsDecrypt()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="CmsDecryptResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">String Decrypt()</label>
+					<br />
+					<br />
+					<label for="longmessage">Data to Decrypt: </label>
+					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;
+					<textarea id="txtDecrypt" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<input id="btnDecrypt" value="Decrypt" type="button" onclick="try{Decrypt()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="DecryptResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">Base64ToUnicode(String base64Str)</label>
+					<br />
+					<br />
+					<label for="longmessage">Base64 String:</label>
+					&nbsp;&nbsp;
+					<textarea id="txtBase64ToUnicode" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<input id="btnBase64ToUnicode" value="Base64ToUnicode" type="button" onclick="try{Base64ToUnicode()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="Base64ToUnicodeResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">UnicodeToBase64(String unicodeStr)</label>
+					<br />
+					<br />
+					<label for="longmessage">Unicode String:</label>
+					&nbsp;&nbsp;  <textarea id="txtUnicodeToBase64" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<input id="btnUnicodeToBase64" value="UnicodeToBase64" type="button" onclick="try{UnicodeToBase64()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="UnicodeToBase64Result" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">RemoveSelectedCertificate()</label>
+					<br />
+					<br />
+					<input id="btnRemoveSelectedCertificate" value="RemoveSelectedCertificate" type="button" onclick="try{RemoveSelectedCertificate()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="RemoveSelectedCertificateResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">RemoveGeneratedKeyPair()</label>
+					<br />
+					<br />
+					<input id="btnRemoveGeneratedKeyPair" value="RemoveGeneratedKeyPair" type="button" onclick="try{RemoveGeneratedKeyPair()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="RemoveGeneratedKeyPairResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60">
+					<label for="longmessage">GetVersion()</label>
+					<br />
+					<br />
+					<input id="btnGetVersion" value="GetVersion" type="button" onclick="try{GetVersion()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="GetVersionResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60">
+					<label for="longmessage">SetTokenRemoveEvent()</label>
+					<br />
+					<br />
+					<input id="btnSetTokenRemoveEvent" value="SetTokenRemoveEvent" type="button" onclick="try{SetTokenRemoveEvent()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="SetTokenRemoveEventResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60">
+					<label for="longmessage">SetTokenInsertEvent()</label>
+					<br />
+					<br />
+					<input id="btnSetTokenInsertEvent" value="SetTokenInsertEvent" type="button" onclick="try{SetTokenInsertEvent()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="SetTokenInsertEventResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+		<tr>
+			<td align="left" dir="ltr" width="60">
+				<label for="longmessage">Reset()</label>
+				<br />
+				<br />
+				<input id="btnReset" value="Reset" type="button" onclick="try{Reset()}catch(e){alert(e)}"/>
+			</td>
+			<td align="center" width="40%">
+				<textarea id="ResetResult" rows="6" cols="60"></textarea>
+			</td>
+		</tr>
+			 <tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">SetAdminKey(String adminKey)</label>
+					<br />
+					<br />
+					<label for="longmessage">adminKey:</label>
+					&nbsp;&nbsp;  <textarea id="txtSetAdminKey" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<label for="longmessage">tokenName:</label>
+					&nbsp;&nbsp;  <textarea id="txtSetAdminKeyTokenName" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<input id="btnSetAdminKey" value="SetSetAdminKey" type="button" onclick="try{SetAdminKey()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="SetAdminKeyResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">ChangePIN(String tokenName)</label>
+					<br />
+					<br />
+					<label for="longmessage">tokenName:</label>
+					&nbsp;&nbsp;  <textarea id="txtChangePIN" rows="1" cols="60">IDin</textarea>
+					<br />
+					<br />
+					<input id="btnChangePIN" value="ChangePIN" type="button" onclick="try{ChangePIN()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="ChangePINResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			 <tr>
+				<td align="left" dir="ltr" width="60">
+					<label for="longmessage">ReadSignatureImage()</label>
+					<br />
+					<br />
+					<input id="btnReadSignatureImage" value="ReadSignatureImage" type="button" onclick="try{ReadSignatureImage()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="ReadSignatureImageResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60">
+					<label for="longmessage">ReadFaceImage()</label>
+					<br />
+					<br />
+					<input id="btnReadFaceImage" value="ReadFaceImage" type="button" onclick="try{ReadFaceImage()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="ReadFaceImageResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60">
+					<label for="longmessage">ReadFingerprintImage()</label>
+					<br />
+					<br />
+					<input id="btnReadFingerprintImage" value="ReadFingerprintImage" type="button" onclick="try{ReadFingerprintImage()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="ReadFingerprintImageResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60">
+					<label for="longmessage">ReadValidationData()</label>
+					<br />
+					<br />
+					<input id="btnReadValidationData" value="ReadValidationData" type="button" onclick="try{ReadValidationData()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="ReadValidationDataResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60">
+					<label for="longmessage">ReadPrintedData()</label>
+					<br />
+					<br />
+					<input id="btnReadPrintedData" value="ReadPrintedData" type="button" onclick="try{ReadPrintedData()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="ReadPrintedDataResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">SetPIN(String pin)</label>
+					<br />
+					<br />
+					<label for="longmessage">pin:</label>
+					&nbsp;&nbsp;  <textarea id="txtSetPIN" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<label for="longmessage">tokenName:</label>
+					&nbsp;&nbsp;  <textarea id="txtSetPINTokenName" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<input id="btnSetPIN" value="SetPIN" type="button" onclick="try{SetPIN()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="SetPINResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">ImportCertificateFromFileToToken(String p12, String password, String tokenName)</label>
+					<br />
+					<br />
+					<label for="longmessage">p12:</label>
+					&nbsp;&nbsp;  <textarea id="txtImportCertificateFromFileToTokenP12" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<label for="longmessage">password:</label>
+					&nbsp;&nbsp;  <textarea id="txtImportCertificateFromFileToTokenPassword" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<label for="longmessage">tokenName:</label>
+					&nbsp;&nbsp;  <textarea id="txtImportCertificateFromFileToTokenTokenName" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+				 <label for="longmessage">keyContainer:</label>
+					&nbsp;&nbsp;  <textarea id="txtImportCertificateFromFileToTokenKeyContainer" rows="1" cols="60"></textarea>
+					<br />
+					<br />     
+					<input id="btnImportCertificateFromFileToToken" value="ImportCertificateFromFileToToken" type="button" onclick="try{ImportCertificateFromFileToToken()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="ImportCertificateFromFileToTokenResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">UnblockPIN(String puk, String newPin)</label>
+					<br />
+					<br />
+					<label for="longmessage">tokenName:</label>
+					&nbsp;&nbsp;  <textarea id="txtUnblockPINTokenName" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<input id="btnUnblockPIN" value="UnblockPIN" type="button" onclick="try{UnblockPIN()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="UnblockPINResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60">
+					<label for="longmessage">ReadSerialNumber()</label>
+					<br />
+					<br />
+					<input id="btnReadSerialNumber" value="ReadSerialNumber" type="button" onclick="try{ReadSerialNumber()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="ReadSerialNumberResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60">
+					<label for="longmessage">ReadIDinCardsSerialNumber()</label>
+					<br />
+					<br />
+					<input id="btnReadIDinCardsSerialNumber" value="ReadIDinCardsSerialNumber" type="button" onclick="try{ReadIDinCardsSerialNumber()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="ReadIDinCardsSerialNumberResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60">
+					<label for="longmessage">SetIDinCard()</label>
+					<br />
+					<br />
+					<label for="longmessage">SerialNumber: </label>
+					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;
+					<textarea id="txtSetIDinCardSerialNumber" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<input id="btnSetIDinCard" value="SetIDinCard" type="button" onclick="try{SetIDinCard()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="SetIDinCardResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60">
+					<label for="longmessage">SetIDinCardIndexForIssuance()</label>
+					<br />
+					<br />
+					<label for="longmessage">Index: </label>
+					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;
+					<textarea id="txtSetIDinCardIndexForIssuanceIndex" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<br />
+					<input id="btnSetIDinCardIndexForIssuance" value="SetIDinCardIndexForIssuance" type="button" onclick="try{SetIDinCardIndexForIssuance()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="SetIDinCardIndexForIssuanceResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60">
+					<label for="longmessage">ReadExtendedPrintedData()</label>
+					<br />
+					<br />
+					<input id="btnReadExtendedPrintedData" value="ReadExtendedPrintedData" type="button" onclick="try{ReadExtendedPrintedData()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="ReadExtendedPrintedDataResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">postMessage(String message)</label>
+					<br />
+					<br />
+					<label for="longmessage">message:</label>
+					&nbsp;&nbsp;  <textarea id="txtPostMessage" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<input id="btnPostMessage" value="PostMessage" type="button" onclick="try{postMessage1()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="postMessageResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">ReadCustomField(String index)</label>	
+					<br />
+					<br />
+					<label for="longmessage">index:</label>
+					&nbsp;&nbsp;  <textarea id="txtReadCustomFieldIndex" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<input id="btnReadCustomField" value="ReadCustomField" type="button" onclick="try{ReadCustomField()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="ReadCustomFieldResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">CaptureFingerPrint(ScannerName)</label>
+					&nbsp;&nbsp;&nbsp;
+					<br />
+					<br />
+					<label for="longmessage">ScannerName:</label>
+					&nbsp;&nbsp;&nbsp;
+					<select id="CaptureFingerPrintScannerName"> 
+						<option selected="selected" value="HongdaS580">HongdaS580</option>
+						<option value="Suprema">Suprema</option>
+						<option value="FutronicFS88">FutronicFS88</option>
+					</select><br />
+					<br />
+					<input id="CaptureFingerPrint" value="CaptureFingerPrint" type="button" onclick="try{CaptureFingerPrint()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="CaptureFingerPrintResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">GetFingerPrintScannerSupportedDevices()</label>
+					&nbsp;&nbsp;&nbsp;
+					<br />
+					<br />
+					<input id="GetFingerPrintScannerSupportedDevices" value="GetFingerPrintScannerSupportedDevices" type="button" onclick="try{GetFingerPrintScannerSupportedDevices()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="GetFingerPrintScannerSupportedDevicesResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">CheckUpdate()</label>
+					&nbsp;&nbsp;&nbsp;
+					<br />
+					<br />
+					<input id="CheckUpdate" value="CheckUpdate" type="button" onclick="try{CheckUpdate()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="CheckUpdateResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">InstallUpdate()</label>
+					&nbsp;&nbsp;&nbsp;
+					<br />
+					<br />
+					<input id="InstallUpdate" value="InstallUpdate" type="button" onclick="try{InstallUpdate()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="InstallUpdateResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">NIDGetFingerIndex()</label>
+					<br />
+					<br />
+					<label for="longmessage">Smart Card Reader:</label>
+					<textarea id="txtNIDGetFingerIndexCardReader" rows="1" cols="60"></textarea>
+					&nbsp;&nbsp;&nbsp;
+					<br />
+					<br />
+					<input id="NIDGetFingerIndex" value="NIDGetFingerIndex" type="button" onclick="try{NIDGetFingerIndex()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="NIDGetFingerIndexResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">NIDAuthenticateByPIN()</label>
+					<br />
+					<br />
+					<label for="longmessage">Smart Card Reader:</label>
+					<textarea id="txtNIDAuthenticateByPINCardReader" rows="1" cols="60"></textarea>
+					&nbsp;&nbsp;&nbsp;
+					<br />
+					<br />
+					<input id="NIDAuthenticateByPIN" value="NIDAuthenticateByPIN" type="button" onclick="try{NIDAuthenticateByPIN()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="NIDAuthenticateByPINResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">NIDAuthenticateByFingerUI()</label>
+					<br />
+					<br />
+					<label for="longmessage">Smart Card Reader:</label>
+					<textarea id="txtNIDAuthenticateByFingerUICardReader" rows="1" cols="60"></textarea>
+					&nbsp;&nbsp;&nbsp;
+					<br />
+					<br />
+					<input id="NIDAuthenticateByFingerUI" value="NIDAuthenticateByFingerUI" type="button" onclick="try{NIDAuthenticateByFingerUI()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="NIDAuthenticateByFingerUIResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">NIDAuthenticateByFinger()</label>
+					<br />
+					<br />
+					<label for="longmessage">Smart Card Reader:</label>
+					<textarea id="txtNIDAuthenticateByFingerCardReader" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<label for="longmessage">index:</label>
+					&nbsp;&nbsp;  <textarea id="txtNIDAuthenticateByFingerIndex" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<label for="longmessage">image data:</label>
+					&nbsp;&nbsp;  <textarea id="txtNIDAuthenticateByFingerImageData" rows="1" cols="60"></textarea>
+					<br />
+					<label for="longmessage">image width:</label>
+					&nbsp;&nbsp;  <textarea id="txtNIDAuthenticateByFingerImageWidth" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<label for="longmessage">image height:</label>
+					&nbsp;&nbsp;  <textarea id="txtNIDAuthenticateByFingerImageHeight" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<label for="longmessage">image resolution:</label>
+					&nbsp;&nbsp;  <textarea id="txtNIDAuthenticateByFingerImageResolution" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<input id="NIDAuthenticateByFinger" value="NIDAuthenticateByFinger" type="button" onclick="try{NIDAuthenticateByFinger()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="NIDAuthenticateByFingerResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">NIDSign()</label>
+					<br />
+					<br />
+					<label for="longmessage">Smart Card Reader:</label>
+					<textarea id="txtNIDSignCardReader" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<label for="longmessage">Data:</label>
+					&nbsp;&nbsp;  <textarea id="txtNIDSignData" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<input id="NIDSign" value="NIDSign" type="button" onclick="try{NIDSign()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="NIDSignResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">NIDChangePIN()</label>
+					<br />
+					<br />
+					<label for="longmessage">Smart Card Reader:</label>
+					<textarea id="txtNIDChangePINCardReader" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<label for="longmessage">PIN Type:</label>
+					&nbsp;&nbsp;&nbsp;
+					<select id="NIDChangePINType"> 
+						<option selected="selected" value="ID_PIN">ID_PIN</option>
+						<option  value="SIGN_PIN">SIGN_PIN</option>
+						<option  value="NMOC_PIN">NMOC_PIN</option>
+					</select>			
+					<br />
+					<br />
+					<label for="longmessage">Old PIN:</label>
+					&nbsp;&nbsp;  <textarea id="txtNIDChangePINOldPIN" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<label for="longmessage">New PIN:</label>
+					&nbsp;&nbsp;  <textarea id="txtNIDChangePINNewPIN" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<input id="NIDChangePIN" value="NIDChangePIN" type="button" onclick="try{NIDChangePIN()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="NIDChangePINResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">NIDUnblockPIN()</label>
+					<br />
+					<br />
+					<label for="longmessage">Smart Card Reader:</label>
+					<textarea id="txtNIDUnblockPINCardReader" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<label for="longmessage">PIN Type:</label>
+					&nbsp;&nbsp;&nbsp;
+					<select id="NIDUnblockPINType"> 
+						<option selected="selected" value="ID_PIN">ID_PIN</option>
+						 <option  value="SIGN_PIN">SIGN_PIN</option>
+					</select>			
+					<br />
+					<br />
+					<input id="NIDUnblockPIN" value="NIDUnblockPIN" type="button" onclick="try{NIDUnblockPIN()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="NIDUnblockPINResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60%">
+					<label for="longmessage">NIDSetDSAuthToken()</label>
+					<br />
+					<br />
+					<label for="longmessage">Authentication Token:</label>
+					<textarea id="txtNIDSetDSAuthToken" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<input id="NIDSetDSAuthToken" value="NIDSetDSAuthToken" type="button" onclick="try{NIDSetDSAuthToken()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="NIDSetDSAuthTokenResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60">
+					<label for="longmessage">SetPINGuide()</label>
+					<br />
+					<br />
+					<label for="longmessage">Guide Text: </label>
+					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;
+					<textarea id="txtSetPINGuide" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<input id="btnSetPINGuide" value="SetPINGuide" type="button" onclick="try{SetPINGuide()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="SetPINGuideResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60">
+					<label for="longmessage">DastineSetPort()</label>
+					<br />
+					<br />
+					<label for="longmessage">Port: </label>
+					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;
+					<textarea id="txtSetPort" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<label for="longmessage">SSL Port: </label>
+					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;
+					<textarea id="txtSetPortSSL" rows="1" cols="60"></textarea>
+					<br />
+					<br />
+					<input id="btnSetPort" value="SetPort" type="button" onclick="try{SetPort()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="SetPortResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<td align="left" dir="ltr" width="60">
+					<label for="longmessage">DastineInitialize()</label>
+					<br />
+					<br />
+					<input id="btnInitialize" value="Initialize" type="button" onclick="try{Initialize()}catch(e){alert(e)}"/>
+				</td>
+				<td align="center" width="40%">
+					<textarea id="InitializeResult" rows="6" cols="60"></textarea>
+				</td>
+			</tr>
+		</table>
+	</body>
+</html>

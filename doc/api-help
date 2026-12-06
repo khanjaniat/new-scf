@@ -1,0 +1,31 @@
+﻿POST /api/registration/request-otp
+{
+  "mobile": "09123456789",
+  "nationalCode": "1234567890"
+}
+
+
+POST /api/registration/validate-otp
+{
+  "mobile": "09123456789",
+  "otp": "123456"
+}
+
+POST /api/registration/complete
+{
+  "mobile": "09123456789",
+  "username": "user123",
+  "password": "password123",
+  "company": {
+    "name": "Company Name",
+    "nationalId": "1234567890",
+    "economicCode": "1234567890",
+    "phone": "02112345678",
+    "email": "company@example.com",
+    "address": "Address",
+    "city": "Tehran",
+    "province": "Tehran"
+  }
+}
+
+

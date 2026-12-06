@@ -1,0 +1,41 @@
+
+
+
+ Ansari_a
+
+ Aa@123456789
+=====
+
+
+curl --location 'https://oauth2.parsian-bank.ir/oauth2/token' --header 'Content-Type: application/x-www-form-urlencoded' --header 'Cookie: cookiesession1=678B287684E1FDB9FE56789DBA20C94C' --data-urlencode 'client_secret=24f8d56c-ff5f-4de2-bac8-e1d36f6c3674' --data-urlencode 'client_id=5595457196054073' --data-urlencode 'grant_type=client_credentials'
+
+
+
+
+
+curl --location 'https://openapi.parsian-bank.ir/channelServices/1.0/getCustomerInfo' \
+--header 'accept: /' \
+--header 'Content_Type: application/json' \
+--header 'Content-Type: application/json' \
+--header 'Cookie: cookiesession1=678B28771E210C9D7393BBAFCA176BA2' \
+--data '{
+    "cif": ""
+}'
+
+
+curl --location --request POST 'https://op1.pgsb.ir/api/client/apim/v1/ssaaprovider/gwCCompanyInquiryTopManagerNIX/InquiryTopManager' \
+--header 'Content-Type: application/json' \
+--header 'pid: 66e04c65df40d728729d59b7' \
+--header 'Authorization: Bearer 43979308-20a9-4942-aedb-00a9c8c5895a' \
+--data-raw '{
+    "UserName": "ParsianBank.Service",
+    "PassWord": "ParsianBank.Service",
+    "TheCCompany": {
+        "NationalCode": "10102031599",
+        "THECCOMPANYPERSONLIST": [
+            {
+
+            }
+        ]
+    }
+}'

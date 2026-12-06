@@ -1,0 +1,258 @@
+{
+	"info": {
+		"_postman_id": "0fd42659-ad47-42a6-a70d-c6515dd7e7a4",
+		"name": "sama & inquirytopmanager",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "32075185"
+	},
+	"item": [
+		{
+			"name": "http://192.168.249.69:8085/hubapi/sitad/searchPersonEffectiveStatus",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "accept",
+						"value": "*/*"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"NationalityCode\":\"002121974\",\r\n    \"ThePersonEffectiveStatusTypeCode\":\"0051\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://192.168.249.69:8085/hubapi/sitad/searchPersonEffectiveStatus",
+					"protocol": "http",
+					"host": [
+						"192",
+						"168",
+						"249",
+						"69"
+					],
+					"port": "8085",
+					"path": [
+						"hubapi",
+						"sitad",
+						"searchPersonEffectiveStatus"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "http://192.168.249.69:8085/hubapi/sitad/searchPersonEffectiveStatus",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"NationalityCode\":\"002121974\",\r\n    \"ThePersonEffectiveStatusTypeCode\":\"0051\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://192.168.249.69:8085/hubapi/sitad/searchPersonEffectiveStatus",
+							"protocol": "http",
+							"host": [
+								"192",
+								"168",
+								"249",
+								"69"
+							],
+							"port": "8085",
+							"path": [
+								"hubapi",
+								"sitad",
+								"searchPersonEffectiveStatus"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json;charset=UTF-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "368"
+						},
+						{
+							"key": "Date",
+							"value": "Sun, 08 Jun 2025 11:38:58 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"result\": {\n        \"data\": {\n            \"ErrorMessage\": \"خطا در جستجوی وضعیت موثر اشخاص  Object reference not set to an instance of an object.\",\n            \"ErrorCode\": \"Exception\",\n            \"ResultValue\": null,\n            \"Exception\": null,\n            \"ExceptionMessage\": null,\n            \"ExceptionString\": null,\n            \"ExeptionResultType\": null\n        },\n        \"status\": {\n            \"statusCode\": 200,\n            \"message\": null\n        }\n    },\n    \"status\": {\n        \"statusCode\": 200,\n        \"message\": \"OK\"\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "http://192.168.246.134:6060/core/inquiryTopManager",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"UserName\":\"ParsianBank.Service\",\r\n    \"PassWord\":\"ParsianBank.Service\",\r\n    \"TheCCompany\":{\r\n        \"NationalCode\":\"10102563786\"\r\n    }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://192.168.246.134:6060/core/inquiryTopManager",
+					"protocol": "http",
+					"host": [
+						"192",
+						"168",
+						"246",
+						"134"
+					],
+					"port": "6060",
+					"path": [
+						"core",
+						"inquiryTopManager"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "http://192.168.246.134:6060/core/inquiryTopManager",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"UserName\":\"ParsianBank.Service\",\r\n    \"PassWord\":\"ParsianBank.Service\",\r\n    \"TheCCompany\":{\r\n        \"NationalCode\":\"10102563786\"\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://192.168.246.134:6060/core/inquiryTopManager",
+							"protocol": "http",
+							"host": [
+								"192",
+								"168",
+								"246",
+								"134"
+							],
+							"port": "6060",
+							"path": [
+								"core",
+								"inquiryTopManager"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Vary",
+							"value": "Origin"
+						},
+						{
+							"key": "Vary",
+							"value": "Access-Control-Request-Method"
+						},
+						{
+							"key": "Vary",
+							"value": "Access-Control-Request-Headers"
+						},
+						{
+							"key": "X-Content-Type-Options",
+							"value": "nosniff"
+						},
+						{
+							"key": "X-XSS-Protection",
+							"value": "1; mode=block"
+						},
+						{
+							"key": "Cache-Control",
+							"value": "no-cache, no-store, max-age=0, must-revalidate"
+						},
+						{
+							"key": "Pragma",
+							"value": "no-cache"
+						},
+						{
+							"key": "Expires",
+							"value": "0"
+						},
+						{
+							"key": "X-Frame-Options",
+							"value": "DENY"
+						},
+						{
+							"key": "Content-Security-Policy",
+							"value": "default-src 'self';script-src 'self';"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Content-Length",
+							"value": "11278"
+						},
+						{
+							"key": "Date",
+							"value": "Sun, 08 Jun 2025 11:41:45 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"result\": {\n        \"data\": {\n            \"Result\": {\n                \"Successful\": true,\n                \"Message\": \"\",\n                \"No\": \"-1\",\n                \"Description\": \"\",\n                \"Code\": \"1000\"\n            },\n            \"TheCCompany\": {\n                \"Name\": \"تامين خدمات سيستمهاي كاربردي كاسپين\",\n                \"NationalCode\": \"10102563786\",\n                \"SignatureAuthorityDesc\": \"حق امضاء کليه اوراق و اسناد تعهدآور از قبيل چک، سفته، بروات و قراردادها با امضاء مدير عامل به اتفاق يکي از اعضاي هيئت مديره و يا با امضاي دو نفر از اعضاي هيئت مديره همراه با مهر شرکت و اوراق عادي و مکاتبات اداري به امضاء يکي از اعضاي هيئت مديره يا مدير عامل و مهر شرکت معتبر مي\\u200cباشد.\",\n                \"TheCCompanyTagList\": [],\n                \"TheCCompanyPersonList\": [\n                    {\n                        \"BirthDateSH\": \"1353/05/30\",\n                        \"FatherNameFA\": \"عباس\",\n                        \"FirstNameFA\": \"سعيد\",\n                        \"LastNameFA\": \"زاغري\",\n                        \"NationalityCode\": \"0064003191\",\n                        \"TheCCompanyPersonPostList\": [\n                            {\n                                \"SignatureState\": 4,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"022\",\n                                    \"Title\": \"نماينده قانوني\"\n                                }\n                            }\n                        ]\n                    },\n                    {\n                        \"FirstNameFA\": \"ليزينگ پارسيان\",\n                        \"NationalityCode\": \"10102133962\",\n                        \"TheCCompanyPersonPostList\": [\n                            {\n                                \"SignatureState\": 4,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"020\",\n                                    \"Title\": \"سهام دار\"\n                                }\n                            }\n                        ]\n                    },\n                    {\n                        \"BirthDateSH\": \"1362/04/14\",\n                        \"FatherNameFA\": \"جعفر\",\n                        \"FirstNameFA\": \"حميد\",\n                        \"LastNameFA\": \"بنائيان\",\n                        \"NationalityCode\": \"2297805136\",\n                        \"TheCCompanyPersonPostList\": [\n                            {\n                                \"SignatureState\": 4,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"022\",\n                                    \"Title\": \"نماينده قانوني\"\n                                }\n                            },\n                            {\n                                \"SignatureState\": 4,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"020\",\n                                    \"Title\": \"سهام دار\"\n                                }\n                            }\n                        ]\n                    },\n                    {\n                        \"FirstNameFA\": \"تجارت الكترونيك پارسيان\",\n                        \"NationalityCode\": \"10101850423\",\n                        \"TheCCompanyPersonPostList\": [\n                            {\n                                \"SignatureState\": 4,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"006\",\n                                    \"Title\": \"عضو اصلي هيئت مديره\"\n                                }\n                            }\n                        ]\n                    },\n                    {\n                        \"FirstNameFA\": \"توسعه ساختماني پارسيان\",\n                        \"NationalityCode\": \"10102837236\",\n                        \"TheCCompanyPersonPostList\": [\n                            {\n                                \"SignatureState\": 4,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"006\",\n                                    \"Title\": \"عضو اصلي هيئت مديره\"\n                                }\n                            }\n                        ]\n                    },\n                    {\n                        \"FirstNameFA\": \"حسابرسي دش و همكاران\",\n                        \"NationalityCode\": \"10100171271\",\n                        \"TheCCompanyPersonPostList\": []\n                    },\n                    {\n                        \"FirstNameFA\": \"حسابرسي و خدمات مالي و مديريت ايران مشهود\",\n                        \"NationalityCode\": \"10100322973\",\n                        \"TheCCompanyPersonPostList\": []\n                    },\n                    {\n                        \"BirthDateSH\": \"1339/06/30\",\n                        \"FatherNameFA\": \"جمال الدين\",\n                        \"FirstNameFA\": \"محمد علي\",\n                        \"LastNameFA\": \"جمالي\",\n                        \"NationalityCode\": \"2296670911\",\n                        \"TheCCompanyPersonPostList\": [\n                            {\n                                \"SignatureState\": 4,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"020\",\n                                    \"Title\": \"سهام دار\"\n                                }\n                            },\n                            {\n                                \"SignatureState\": 4,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"022\",\n                                    \"Title\": \"نماينده قانوني\"\n                                }\n                            }\n                        ]\n                    },\n                    {\n                        \"FirstNameFA\": \"سرمايه گذاري پارسيان\",\n                        \"NationalityCode\": \"10102671483\",\n                        \"TheCCompanyPersonPostList\": [\n                            {\n                                \"SignatureState\": 4,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"006\",\n                                    \"Title\": \"عضو اصلي هيئت مديره\"\n                                }\n                            }\n                        ]\n                    },\n                    {\n                        \"BirthDateSH\": \"1347/09/24\",\n                        \"FatherNameFA\": \"رضا\",\n                        \"FirstNameFA\": \"فاطمه\",\n                        \"LastNameFA\": \"حجاران\",\n                        \"NationalityCode\": \"0053490312\",\n                        \"TheCCompanyPersonPostList\": [\n                            {\n                                \"SignatureState\": 4,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"022\",\n                                    \"Title\": \"نماينده قانوني\"\n                                }\n                            },\n                            {\n                                \"SignatureState\": 7,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"006\",\n                                    \"Title\": \"عضو اصلي هيئت مديره\"\n                                }\n                            }\n                        ]\n                    },\n                    {\n                        \"BirthDateSH\": \"1355/11/13\",\n                        \"FatherNameFA\": \"جواد\",\n                        \"FirstNameFA\": \"كامران\",\n                        \"LastNameFA\": \"كاظمي ايمن آبادي\",\n                        \"NationalityCode\": \"2593782481\",\n                        \"TheCCompanyPersonPostList\": [\n                            {\n                                \"SignatureState\": 4,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"022\",\n                                    \"Title\": \"نماينده قانوني\"\n                                }\n                            },\n                            {\n                                \"SignatureState\": 7,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"006\",\n                                    \"Title\": \"عضو اصلي هيئت مديره\"\n                                }\n                            },\n                            {\n                                \"SignatureState\": 4,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"020\",\n                                    \"Title\": \"سهام دار\"\n                                }\n                            },\n                            {\n                                \"SignatureState\": 7,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"002\",\n                                    \"Title\": \"رئيس هيئت مديره\"\n                                }\n                            }\n                        ]\n                    },\n                    {\n                        \"BirthDateSH\": \"1344/11/01\",\n                        \"FatherNameFA\": \"ابوالقاسم\",\n                        \"FirstNameFA\": \"سعيد\",\n                        \"LastNameFA\": \"قندي\",\n                        \"NationalityCode\": \"0045143730\",\n                        \"TheCCompanyPersonPostList\": [\n                            {\n                                \"SignatureState\": 4,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"020\",\n                                    \"Title\": \"سهام دار\"\n                                }\n                            },\n                            {\n                                \"SignatureState\": 4,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"022\",\n                                    \"Title\": \"نماينده قانوني\"\n                                }\n                            }\n                        ]\n                    },\n                    {\n                        \"BirthDateSH\": \"1340/02/14\",\n                        \"FatherNameFA\": \"احمد\",\n                        \"FirstNameFA\": \"محمدحسين\",\n                        \"LastNameFA\": \"مهراني اردبيلي\",\n                        \"NationalityCode\": \"0045062749\",\n                        \"TheCCompanyPersonPostList\": []\n                    },\n                    {\n                        \"FirstNameFA\": \"حسابرسي وخدمات مديريت سخن حق\",\n                        \"NationalityCode\": \"10100553250\",\n                        \"TheCCompanyPersonPostList\": []\n                    },\n                    {\n                        \"FirstNameFA\": \"حسابرسي وخدمات مديريت مالي دايارايان\",\n                        \"NationalityCode\": \"10100498510\",\n                        \"TheCCompanyPersonPostList\": []\n                    },\n                    {\n                        \"FirstNameFA\": \"بانك پارسيان\",\n                        \"NationalityCode\": \"10102203401\",\n                        \"TheCCompanyPersonPostList\": [\n                            {\n                                \"SignatureState\": 4,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"006\",\n                                    \"Title\": \"عضو اصلي هيئت مديره\"\n                                }\n                            },\n                            {\n                                \"SignatureState\": 4,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"020\",\n                                    \"Title\": \"سهام دار\"\n                                }\n                            }\n                        ]\n                    },\n                    {\n                        \"FirstNameFA\": \"گروه داده پردازي پارسيان\",\n                        \"NationalityCode\": \"14004061533\",\n                        \"TheCCompanyPersonPostList\": [\n                            {\n                                \"SignatureState\": 4,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"006\",\n                                    \"Title\": \"عضو اصلي هيئت مديره\"\n                                }\n                            },\n                            {\n                                \"SignatureState\": 4,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"020\",\n                                    \"Title\": \"سهام دار\"\n                                }\n                            }\n                        ]\n                    },\n                    {\n                        \"FirstNameFA\": \"داريا روش\",\n                        \"NationalityCode\": \"10320272938\",\n                        \"TheCCompanyPersonPostList\": []\n                    },\n                    {\n                        \"BirthDateSH\": \"1344/04/26\",\n                        \"FatherNameFA\": \"علي\",\n                        \"FirstNameFA\": \"محمد\",\n                        \"LastNameFA\": \"رحيم زاده عبدي\",\n                        \"NationalityCode\": \"0939526468\",\n                        \"TheCCompanyPersonPostList\": [\n                            {\n                                \"SignatureState\": 4,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"022\",\n                                    \"Title\": \"نماينده قانوني\"\n                                }\n                            }\n                        ]\n                    },\n                    {\n                        \"BirthDateSH\": \"1355/06/25\",\n                        \"FatherNameFA\": \"محمدرضا\",\n                        \"FirstNameFA\": \"حامد\",\n                        \"LastNameFA\": \"نقشوان\",\n                        \"NationalityCode\": \"0062563807\",\n                        \"TheCCompanyPersonPostList\": [\n                            {\n                                \"SignatureState\": 7,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"006\",\n                                    \"Title\": \"عضو اصلي هيئت مديره\"\n                                }\n                            },\n                            {\n                                \"SignatureState\": 4,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"022\",\n                                    \"Title\": \"نماينده قانوني\"\n                                }\n                            }\n                        ]\n                    },\n                    {\n                        \"BirthDateSH\": \"1329/03/26\",\n                        \"FatherNameFA\": \"علي\",\n                        \"FirstNameFA\": \"سيدحسين\",\n                        \"LastNameFA\": \"عرب زاده\",\n                        \"NationalityCode\": \"3873201798\",\n                        \"TheCCompanyPersonPostList\": [\n                            {\n                                \"SignatureState\": 4,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"022\",\n                                    \"Title\": \"نماينده قانوني\"\n                                }\n                            }\n                        ]\n                    },\n                    {\n                        \"BirthDateSH\": \"1350/04/05\",\n                        \"FatherNameFA\": \"علي\",\n                        \"FirstNameFA\": \"حميد\",\n                        \"LastNameFA\": \"توفيقي\",\n                        \"NationalityCode\": \"0054670268\",\n                        \"TheCCompanyPersonPostList\": [\n                            {\n                                \"SignatureState\": 4,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"022\",\n                                    \"Title\": \"نماينده قانوني\"\n                                }\n                            }\n                        ]\n                    },\n                    {\n                        \"BirthDateSH\": \"1350/03/10\",\n                        \"FatherNameFA\": \"علي\",\n                        \"FirstNameFA\": \"عليرضا\",\n                        \"LastNameFA\": \"خداكرمي\",\n                        \"NationalityCode\": \"0056014201\",\n                        \"TheCCompanyPersonPostList\": [\n                            {\n                                \"SignatureState\": 4,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"022\",\n                                    \"Title\": \"نماينده قانوني\"\n                                }\n                            }\n                        ]\n                    },\n                    {\n                        \"BirthDateSH\": \"1332/02/01\",\n                        \"FatherNameFA\": \"علي\",\n                        \"FirstNameFA\": \"محمدرضا\",\n                        \"LastNameFA\": \"گلچين پور\",\n                        \"NationalityCode\": \"0042333814\",\n                        \"TheCCompanyPersonPostList\": [\n                            {\n                                \"SignatureState\": 4,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"022\",\n                                    \"Title\": \"نماينده قانوني\"\n                                }\n                            }\n                        ]\n                    },\n                    {\n                        \"BirthDateSH\": \"1360/02/04\",\n                        \"FatherNameFA\": \"حسينعلي\",\n                        \"FirstNameFA\": \"مسعود\",\n                        \"LastNameFA\": \"بيرمي\",\n                        \"NationalityCode\": \"0070994110\",\n                        \"TheCCompanyPersonPostList\": [\n                            {\n                                \"SignatureState\": 7,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"006\",\n                                    \"Title\": \"عضو اصلي هيئت مديره\"\n                                }\n                            },\n                            {\n                                \"SignatureState\": 4,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"022\",\n                                    \"Title\": \"نماينده قانوني\"\n                                }\n                            }\n                        ]\n                    },\n                    {\n                        \"BirthDateSH\": \"1345/02/30\",\n                        \"FatherNameFA\": \"امين\",\n                        \"FirstNameFA\": \"سيامك\",\n                        \"LastNameFA\": \"دولتي\",\n                        \"NationalityCode\": \"3762128634\",\n                        \"TheCCompanyPersonPostList\": [\n                            {\n                                \"SignatureState\": 4,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"022\",\n                                    \"Title\": \"نماينده قانوني\"\n                                }\n                            },\n                            {\n                                \"SignatureState\": 7,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"006\",\n                                    \"Title\": \"عضو اصلي هيئت مديره\"\n                                }\n                            }\n                        ]\n                    },\n                    {\n                        \"BirthDateSH\": \"1364/02/22\",\n                        \"FatherNameFA\": \"مهدي\",\n                        \"FirstNameFA\": \"محمدرضا\",\n                        \"LastNameFA\": \"پارسافرد\",\n                        \"NationalityCode\": \"0063905906\",\n                        \"TheCCompanyPersonPostList\": [\n                            {\n                                \"SignatureState\": 4,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"022\",\n                                    \"Title\": \"نماينده قانوني\"\n                                }\n                            },\n                            {\n                                \"SignatureState\": 7,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"006\",\n                                    \"Title\": \"عضو اصلي هيئت مديره\"\n                                }\n                            },\n                            {\n                                \"SignatureState\": 7,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"004\",\n                                    \"Title\": \"نايب رئيس هيئت مديره\"\n                                }\n                            }\n                        ]\n                    },\n                    {\n                        \"BirthDateSH\": \"1353/03/03\",\n                        \"FatherNameFA\": \"محمد\",\n                        \"FirstNameFA\": \"علي\",\n                        \"LastNameFA\": \"جلالي فر\",\n                        \"NationalityCode\": \"1239205600\",\n                        \"TheCCompanyPersonPostList\": [\n                            {\n                                \"SignatureState\": 4,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"022\",\n                                    \"Title\": \"نماينده قانوني\"\n                                }\n                            }\n                        ]\n                    },\n                    {\n                        \"FirstNameFA\": \"وانيا نيك تدبير\",\n                        \"NationalityCode\": \"10320721862\",\n                        \"TheCCompanyPersonPostList\": [\n                            {\n                                \"SignatureState\": 4,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"008\",\n                                    \"Title\": \"بازرس اصلي\"\n                                }\n                            }\n                        ]\n                    },\n                    {\n                        \"FirstNameFA\": \"حسابرسي اطمينان بخش و همكاران\",\n                        \"NationalityCode\": \"10320853349\",\n                        \"TheCCompanyPersonPostList\": [\n                            {\n                                \"SignatureState\": 4,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"009\",\n                                    \"Title\": \"بازرس علي البدل\"\n                                }\n                            }\n                        ]\n                    },\n                    {\n                        \"BirthDateSH\": \"1371/04/13\",\n                        \"FatherNameFA\": \"احد\",\n                        \"FirstNameFA\": \"حسين\",\n                        \"LastNameFA\": \"شهبازي مزيد\",\n                        \"NationalityCode\": \"0480428832\",\n                        \"TheCCompanyPersonPostList\": [\n                            {\n                                \"SignatureState\": 4,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"022\",\n                                    \"Title\": \"نماينده قانوني\"\n                                }\n                            }\n                        ]\n                    },\n                    {\n                        \"BirthDateSH\": \"1356/06/27\",\n                        \"FatherNameFA\": \"احمد\",\n                        \"FirstNameFA\": \"سعيد\",\n                        \"LastNameFA\": \"گل محمدي\",\n                        \"NationalityCode\": \"0558989691\",\n                        \"TheCCompanyPersonPostList\": [\n                            {\n                                \"SignatureState\": 4,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"022\",\n                                    \"Title\": \"نماينده قانوني\"\n                                }\n                            }\n                        ]\n                    },\n                    {\n                        \"BirthDateSH\": \"1359/09/23\",\n                        \"FatherNameFA\": \"علي\",\n                        \"FirstNameFA\": \"نادر\",\n                        \"LastNameFA\": \"سنگ سفيدي\",\n                        \"NationalityCode\": \"0069585741\",\n                        \"TheCCompanyPersonPostList\": [\n                            {\n                                \"SignatureState\": 4,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"022\",\n                                    \"Title\": \"نماينده قانوني\"\n                                }\n                            }\n                        ]\n                    },\n                    {\n                        \"BirthDateSH\": \"1363/06/30\",\n                        \"FatherNameFA\": \"علي\",\n                        \"FirstNameFA\": \"ابراهيم\",\n                        \"LastNameFA\": \"رفيع\",\n                        \"NationalityCode\": \"0322685095\",\n                        \"TheCCompanyPersonPostList\": [\n                            {\n                                \"SignatureState\": 7,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"006\",\n                                    \"Title\": \"عضو اصلي هيئت مديره\"\n                                }\n                            },\n                            {\n                                \"SignatureState\": 4,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"022\",\n                                    \"Title\": \"نماينده قانوني\"\n                                }\n                            }\n                        ]\n                    },\n                    {\n                        \"BirthDateSH\": \"1359/08/30\",\n                        \"FatherNameFA\": \"علي\",\n                        \"FirstNameFA\": \"اميررضا\",\n                        \"LastNameFA\": \"زماني\",\n                        \"NationalityCode\": \"0070925267\",\n                        \"TheCCompanyPersonPostList\": [\n                            {\n                                \"SignatureState\": 7,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"006\",\n                                    \"Title\": \"عضو اصلي هيئت مديره\"\n                                }\n                            },\n                            {\n                                \"SignatureState\": 7,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"001\",\n                                    \"Title\": \"مديرعامل\"\n                                }\n                            },\n                            {\n                                \"SignatureState\": 4,\n                                \"IsTopManager\": 0,\n                                \"TheCIPostType\": {\n                                    \"Code\": \"022\",\n                                    \"Title\": \"نماينده قانوني\"\n                                }\n                            }\n                        ]\n                    }\n                ]\n            }\n        },\n        \"status\": {\n            \"statusCode\": 200\n        }\n    },\n    \"status\": {\n        \"statusCode\": 200,\n        \"message\": \"OK\"\n    }\n}"
+				}
+			]
+		}
+	]
+}

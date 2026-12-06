@@ -1,0 +1,3 @@
+Client Id : client-parsian 
+Client Secret : SSwGLLzoPt7sR2wWa1CbmGGMsKiGiRg6 
+Terminal Id : 685
