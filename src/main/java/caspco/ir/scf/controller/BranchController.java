@@ -56,7 +56,6 @@ public class BranchController {
                 pageRequest = CreditRequestPageRequest.builder().build();
             }
 
-            Long currentCompanyId = securityContextUtil.getCurrentCompanyId(request);
             String currentUserRole = securityContextUtil.getCurrentUserRole(request);
 
             Role role = Role.fromValueSafe(currentUserRole);
@@ -71,17 +70,27 @@ public class BranchController {
                         .body(BaseResponse.error(INVALID_COMPANY_TOKEN.getMessage(), INVALID_COMPANY_TOKEN.getCode()));
             }
 
-            // For ADMIN role, companyId is not needed (will be ignored in service)
-            // For BRANCH role, companyId is required
-            BigDecimal companyIdBigDecimal = currentCompanyId != null
-                    ? BigDecimal.valueOf(currentCompanyId)
-                    : null;
+            // Non-admin users are filtered by the branchCode claim of their Keycloak token
+            String branchCode = null;
+            BigDecimal branchId = null;
+            if (role != Role.ADMIN) {
+                branchCode = securityContextUtil.getCurrentBranchCode(request);
+                Long branchIdLong = securityContextUtil.getCurrentBranchId(request);
+                branchId = branchIdLong != null ? BigDecimal.valueOf(branchIdLong) : null;
+                if (branchCode == null && branchId == null) {
+                    log.warn("Non-admin role {} has no branchCode in token", role);
+                    return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                            .body(BaseResponse.error(INVALID_COMPANY_TOKEN.getMessage(), INVALID_COMPANY_TOKEN.getCode()));
+                }
+            }
+
             BigDecimal statusBigDecimal = pageRequest.getStatus() != null
                     ? BigDecimal.valueOf(pageRequest.getStatus())
                     : null;
 
             PageResponse<CreditRequestResponseDTO> pageResponse = branchService.getCreditRequests(
-                    companyIdBigDecimal,
+                    branchCode,
+                    branchId,
                     statusBigDecimal,
                     pageRequest.getPage(),
                     pageRequest.getSize(),

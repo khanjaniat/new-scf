@@ -146,6 +146,34 @@ public class BaratService {
         return PageResponse.<CompanySearchResultDTO>builder().content(content).pageNumber(page.getNumber()).pageSize(page.getSize()).totalElements(page.getTotalElements()).totalPages(page.getTotalPages()).first(page.isFirst()).last(page.isLast()).build();
     }
 
+    /**
+     * Seller company must exist and have a complete profile:
+     * BUSSINESS_ISCOMPLETE, SIGNATURE_ISCOMPLETE, BANK_ISCOMPLETE and IS_BANK_CUSTOMER all equal 1.
+     */
+    private void validateSellerProfileComplete(BigDecimal sellerCompanyId, String source) {
+        Company sellerCompany = Optional.ofNullable(sellerCompanyId)
+                .flatMap(companyRepository::findById)
+                .orElseThrow(() -> new BaseException(ERROR_COMPANY_NOT_FOUND_ERROR.getMessage(), ERROR_COMPANY_NOT_FOUND_ERROR.getCode(),
+                        fmt("%s seller company not found sellerCompanyId=%s", source, sellerCompanyId)));
+        if (!isCompanyProfileComplete(sellerCompany)) {
+            throw new BaseException(COMPANY_PROFILE_NOT_COMPLETE.getMessage(), COMPANY_PROFILE_NOT_COMPLETE.getCode(),
+                    fmt("%s seller profile not complete sellerCompanyId=%s bussiness=%s signature=%s bank=%s bankCustomer=%s",
+                            source, sellerCompanyId, sellerCompany.getBussinessIsComplete(), sellerCompany.getSignatureIsComplete(),
+                            sellerCompany.getBankIsComplete(), sellerCompany.getIsBankCustomer()));
+        }
+    }
+
+    private static boolean isCompanyProfileComplete(Company c) {
+        return isFlagTrue(c.getBussinessIsComplete())
+                && isFlagTrue(c.getSignatureIsComplete())
+                && isFlagTrue(c.getBankIsComplete())
+                && isFlagTrue(c.getIsBankCustomer());
+    }
+
+    private static boolean isFlagTrue(BigDecimal flag) {
+        return flag != null && flag.compareTo(BigDecimal.ONE) == 0;
+    }
+
     @Transactional
     public List<CreditRequestResponseDTO> editCreditRequest(IncreaseCreditRequestDTO requestDto, Long companyId, Long userId, boolean isReNew) {
         BigDecimal bcompanyId = BigDecimal.valueOf(companyId);
@@ -644,6 +672,8 @@ public class BaratService {
 
     @Transactional
     public ParsedInvoiceFileDTO financialRequestFromInvoiceFile(FinancialRequestInvoiceFileDTO requestDTO, MultipartFile invoiceFile, BigDecimal companyId, BigDecimal userId) {
+        validateSellerProfileComplete(requestDTO.getSellerCompanyId(), "financialRequestFromInvoiceFile");
+
         ParsedInvoiceFileDTO parsedInvoiceFile = invoiceFileParserService.parse(invoiceFile);
 
         FinancialRequestWithoutFilesDTO fullRequest = FinancialRequestWithoutFilesDTO.builder().creditAccountsId(requestDTO.getCreditAccountsId()).sellerCompanyId(requestDTO.getSellerCompanyId()).providerBranchId(requestDTO.getProviderBranchId()).invoiceTotalAmount(parsedInvoiceFile.getInvoiceTotalAmount()).invoiceRequestAmount(requestDTO.getInvoiceRequestAmount()).requestedDueDate(requestDTO.getRequestedDueDate()).orderName(requestDTO.getOrderName()).invoices(parsedInvoiceFile.getInvoices()).build();
@@ -654,6 +684,8 @@ public class BaratService {
 
     @Transactional
     public void financialTransferRequestWithoutFiles(FinancialTransferRequestWithoutFilesDTO requestDTO, BigDecimal companyId, BigDecimal userId) {
+        validateSellerProfileComplete(requestDTO.getSellerCompanyId(), "financialTransferRequestWithoutFiles");
+
         FinancialRequestTransferDTO transferDto = mapToFinancialRequestTransferDTO(requestDTO);
         List<MultipartFile> emptyFiles = Collections.nCopies(transferDto.getInvoices().size(), null);
         financialRequestTransfer(transferDto, emptyFiles, companyId, userId);
@@ -661,6 +693,7 @@ public class BaratService {
 
     @Transactional
     public ParsedInvoiceFileDTO financialTransferRequestFromInvoiceFile(FinancialTransferRequestFromInvoiceFileDTO requestDTO, MultipartFile invoiceFile, BigDecimal companyId, BigDecimal userId) {
+        validateSellerProfileComplete(requestDTO.getSellerCompanyId(), "financialTransferRequestFromInvoiceFile");
 
         ParsedInvoiceFileDTO parsedInvoiceFile = invoiceFileParserService.parse(invoiceFile);
 
@@ -734,7 +767,8 @@ public class BaratService {
 
         if (parentFinancingRequest.getBeneficiaryCompanyId().compareTo(companyId) != 0) {
 
-            throw new BaseException("شما مجاز به عملیات انتقال روی این برات نیستید", INVALID_REQUEST.getCode(), fmt("financialRequestTransfer companyId=%s BeneficiaryCompanyId=%s ", companyId, parentFinancingRequest.getBeneficiaryCompanyId()));
+            throw new BaseException("شما مجاز به عملیات انتقال روی این برات نیستید",
+                    INVALID_REQUEST.getCode(), fmt("financialRequestTransfer companyId=%s BeneficiaryCompanyId=%s ", companyId, parentFinancingRequest.getBeneficiaryCompanyId()));
 
         }
 

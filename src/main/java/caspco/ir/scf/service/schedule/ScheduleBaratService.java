@@ -327,7 +327,7 @@ public class ScheduleBaratService {
 //                                "NEXT",
 //                                "SYSTEM",
 //                                BigDecimal.ZERO,
-//                                "برداشت کارمزد انتقال انجام شد",
+//                                "استعلام شناسه مالیاتی موفق بود و منتظر تایید فروشنده میباشد",
 //                                null, null, null
 //                        );
 //                    } else {

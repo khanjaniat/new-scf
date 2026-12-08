@@ -159,7 +159,7 @@ class DualAuthIntegrationTest {
                 .first(true)
                 .last(true)
                 .build();
-        when(branchService.getCreditRequests(any(), any(), anyInt(), anyInt(), anyString(), anyString(), any()))
+        when(branchService.getCreditRequests(any(), any(), any(), anyInt(), anyInt(), anyString(), anyString(), any()))
                 .thenReturn(emptyPage);
 
         when(baratService.getBaratForSellerService())

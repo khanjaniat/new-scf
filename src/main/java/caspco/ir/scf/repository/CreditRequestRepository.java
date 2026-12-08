@@ -62,6 +62,33 @@ public interface CreditRequestRepository extends JpaRepository<CreditRequest, Bi
     @EntityGraph(attributePaths = {"scfProgram", "scfProgram.company", "creditRequestStatus", "creditTypeEntity"})
     List<CreditRequest> findByCompanyIdAndBranchIdOrderByCreateDateDesc(BigDecimal companyId, BigDecimal branchId);
 
+    /**
+     * Credit requests joined with PROVIDER_BRANCH (CREDIT_REQUEST.BRANCH_ID = PROVIDER_BRANCH.PROVIDER_BRANCH_ID).
+     * Every filter is optional: pass null to skip it (ADMIN passes null branchCode/branchId to see everything).
+     */
+    @EntityGraph(attributePaths = {"scfProgram", "scfProgram.company"})
+    @Query(value = """
+                SELECT cr
+                FROM CreditRequest cr
+                LEFT JOIN ProviderBranch pb ON pb.providerBranchId = cr.branchId
+                WHERE (:status IS NULL OR cr.status = :status)
+                  AND (:branchCode IS NULL OR pb.branchCode = :branchCode)
+                  AND (:branchId IS NULL OR cr.branchId = :branchId)
+            """,
+            countQuery = """
+                SELECT COUNT(cr)
+                FROM CreditRequest cr
+                LEFT JOIN ProviderBranch pb ON pb.providerBranchId = cr.branchId
+                WHERE (:status IS NULL OR cr.status = :status)
+                  AND (:branchCode IS NULL OR pb.branchCode = :branchCode)
+                  AND (:branchId IS NULL OR cr.branchId = :branchId)
+            """)
+    Page<CreditRequest> findForBranch(
+            @Param("status") BigDecimal status,
+            @Param("branchCode") String branchCode,
+            @Param("branchId") BigDecimal branchId,
+            Pageable pageable);
+
     @Query(value = "SELECT CREDIT_REQUEST_SEQ.NEXTVAL FROM DUAL", nativeQuery = true)
     BigDecimal selectNextCreditRequestId();
 

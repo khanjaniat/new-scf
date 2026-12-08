@@ -72,14 +72,48 @@ public interface WorkflowStateRepository extends JpaRepository<WorkflowState, Bi
 
 
 
+    /**
+     * Invoices awaiting tax inquiry (scheduler pass 1), limited to financing requests whose current
+     * step is BUYER_REGISTER, TRANSFER_REGISTER or TRANSFER_SELLER_ACCEPT. Other steps are not affected.
+     */
     @Query("SELECT i FROM Invoices i " +
             "JOIN FinancingRequests fr ON i.financingRequestsId = fr.financingRequestsId " +
+            "JOIN WorkflowState ws ON ws.financingRequestsId = fr.financingRequestsId " +
+            "JOIN WorkflowStep step ON ws.currentStepId = step.workflowStepId " +
             "WHERE i.invoicesTaxStatus = 0 " +
+            "AND step.stepCode IN ('BUYER_REGISTER', 'TRANSFER_REGISTER', 'TRANSFER_SELLER_ACCEPT') " +
             "AND fr.status IN (1, 2) " +
 //            "/*AND fr.sepamBaratNumber IS NOT NULL*/ AND i.invoicesTaxInquiryCount < 5 " +
             " AND i.invoicesTaxInquiryCount < 5 " +
             "ORDER BY i.financingRequestsId")
-    List<Invoices> findPendingForTaxInquiry();
+    List<Invoices>findPendingForTaxInquiry();
+
+    /**
+     * BRAT financing requests ready to be advanced from BUYER_REGISTER to SELLER_ACCEPT by the tax
+     * inquiry scheduler (pass 2): at least one invoice and every invoice INVOICES_TAX_STATUS = 1.
+     * Once advanced, a request is no longer at BUYER_REGISTER and is never selected again.
+     */
+    @Query("SELECT ws.financingRequestsId FROM WorkflowState ws " +
+            "JOIN WorkflowStep step ON ws.currentStepId = step.workflowStepId " +
+            "JOIN FinancingRequests fr ON fr.financingRequestsId = ws.financingRequestsId " +
+            "WHERE step.stepCode = 'BUYER_REGISTER' " +
+            "AND fr.creditType = 1 " +
+            "AND ws.status = 'PENDING' " +
+            "AND fr.status IN (1, 2) " +
+            "AND EXISTS (SELECT 1 FROM Invoices i WHERE i.financingRequestsId = fr.financingRequestsId) " +
+            "AND NOT EXISTS (SELECT 1 FROM Invoices i2 WHERE i2.financingRequestsId = fr.financingRequestsId " +
+            "AND (i2.invoicesTaxStatus IS NULL OR i2.invoicesTaxStatus <> 1)) " +
+            "ORDER BY ws.financingRequestsId")
+    List<BigDecimal> findBratRequestsReadyForTaxAdvance();
+
+    /**
+     * Locks the WORKFLOW_STATE row of a financing request (SELECT ... FOR UPDATE) and returns its
+     * current step id as committed in the database. Must be called inside a transaction; the lock
+     * is held until that transaction ends.
+     */
+    @Query(value = "SELECT CURRENT_STEP_ID FROM WORKFLOW_STATE WHERE FINANCING_REQUESTS_ID = :financingRequestsId FOR UPDATE",
+            nativeQuery = true)
+    BigDecimal lockCurrentStepId(@Param("financingRequestsId") BigDecimal financingRequestsId);
 
 
     @Query("SELECT DISTINCT ws FROM WorkflowState ws " +

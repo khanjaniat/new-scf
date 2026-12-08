@@ -2,6 +2,7 @@ package caspco.ir.scf.service;
 
 import caspco.ir.scf.model.CreditAccounts;
 import caspco.ir.scf.model.FinancingRequests;
+import caspco.ir.scf.model.Invoices;
 import caspco.ir.scf.model.WorkflowConfig;
 import caspco.ir.scf.model.WorkflowState;
 import caspco.ir.scf.model.WorkflowStep;
@@ -9,6 +10,7 @@ import caspco.ir.scf.model.WorkflowTransition;
 import caspco.ir.scf.repository.*;
 import caspco.ir.scf.util.OracleDateConverter;
 import caspco.ir.scf.exception.BaseException;
+import caspco.ir.scf.exception.ErrorCode;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -58,6 +60,8 @@ class WorkflowServiceTest {
     private OracleDateConverter oracleDateConverter;
     @Mock
     private NotificationService notificationService;
+    @Mock
+    private InvoicesRepository invoicesRepository;
 
     @InjectMocks
     private WorkflowService workflowService;
@@ -76,7 +80,8 @@ class WorkflowServiceTest {
                 workflowHistoryRepository,
                 financingRequestsRepository,
                 oracleDateConverter,
-                notificationService);
+                notificationService,
+                invoicesRepository);
         workflowState = WorkflowState.builder()
                 .workflowStateId(BigDecimal.ONE)
                 .financingRequestsId(FINANCING_REQUESTS_ID)
@@ -278,6 +283,236 @@ class WorkflowServiceTest {
         assertThat(result.getCurrentStepId()).isEqualTo(toId);
         assertThat(result.getStatus()).isEqualTo("PENDING");
         assertThat(result.getCompletedDate()).isNull();
+    }
+
+    // ---------------------------------------------------------------------------------
+    // Tax inquiry gate on seller approval (SELLER_ACCEPT / TRANSFER_SELLER_ACCEPT)
+    // ---------------------------------------------------------------------------------
+
+    @ParameterizedTest(name = "NEXT on {0} with all invoices inquired moves to next step")
+    @CsvSource({"SELLER_ACCEPT, 2, 3", "TRANSFER_SELLER_ACCEPT, 62, 63"})
+    void processAction_sellerNext_allInvoicesInquired_movesToNextStep(String stepCode, long fromId, long toId) {
+        givenSellerStep(stepCode, fromId, toId);
+        when(invoicesRepository.findByFinancingRequestsId(FINANCING_REQUESTS_ID))
+                .thenReturn(List.of(invoice(BigDecimal.ONE), invoice(BigDecimal.ONE)));
+
+        WorkflowState result = workflowService.processAction(
+                FINANCING_REQUESTS_ID, "NEXT", "USER", USER_ID, "accept", null, null, null);
+
+        assertThat(result.getCurrentStepId()).isEqualTo(BigDecimal.valueOf(toId));
+        verify(workflowStateRepository).save(any(WorkflowState.class));
+    }
+
+    @ParameterizedTest(name = "{1} on {0} with an uninquired invoice is blocked")
+    @CsvSource({
+            "SELLER_ACCEPT, NEXT, 2, 3",
+            "SELLER_ACCEPT, PASS, 2, 3",
+            "TRANSFER_SELLER_ACCEPT, NEXT, 62, 63",
+            "TRANSFER_SELLER_ACCEPT, PASS, 62, 63"
+    })
+    void processAction_sellerApproval_incompleteInvoice_isBlocked(
+            String stepCode, String action, long fromId, long toId) {
+        givenSellerStep(stepCode, fromId, toId);
+        when(invoicesRepository.findByFinancingRequestsId(FINANCING_REQUESTS_ID))
+                .thenReturn(List.of(invoice(BigDecimal.ONE), invoice(BigDecimal.ZERO)));
+
+        assertTaxGateBlocks(action);
+    }
+
+    @ParameterizedTest(name = "NEXT on {0} without invoices is blocked (fail closed)")
+    @CsvSource({"SELLER_ACCEPT, 2, 3", "TRANSFER_SELLER_ACCEPT, 62, 63"})
+    void processAction_sellerNext_noInvoices_isBlocked(String stepCode, long fromId, long toId) {
+        givenSellerStep(stepCode, fromId, toId);
+        when(invoicesRepository.findByFinancingRequestsId(FINANCING_REQUESTS_ID)).thenReturn(List.of());
+
+        assertTaxGateBlocks("NEXT");
+    }
+
+    @Test
+    void processAction_sellerNext_nullInvoiceTaxStatus_isBlocked() {
+        givenSellerStep("SELLER_ACCEPT", 2, 3);
+        when(invoicesRepository.findByFinancingRequestsId(FINANCING_REQUESTS_ID))
+                .thenReturn(List.of(invoice(null)));
+
+        assertTaxGateBlocks("NEXT");
+    }
+
+    @Test
+    void processAction_status5Request_nextBlocked_rejectStillAllowed() {
+        financingRequest.setStatus(BigDecimal.valueOf(5));
+        givenSellerStep("SELLER_ACCEPT", 2, 3);
+        when(invoicesRepository.findByFinancingRequestsId(FINANCING_REQUESTS_ID))
+                .thenReturn(List.of(invoice(BigDecimal.ZERO)));
+
+        assertTaxGateBlocks("NEXT");
+
+        WorkflowState result = workflowService.processAction(
+                FINANCING_REQUESTS_ID, "REJECT", "USER", USER_ID, "reject", null, null, null);
+        assertThat(result.getStatus()).isEqualTo("CANCELLED");
+    }
+
+    @ParameterizedTest(name = "REJECT on {0} with incomplete tax inquiry is allowed")
+    @CsvSource({"SELLER_ACCEPT, 2, 3", "TRANSFER_SELLER_ACCEPT, 62, 63"})
+    void processAction_sellerReject_incompleteInvoice_isAllowed(String stepCode, long fromId, long toId) {
+        givenSellerStep(stepCode, fromId, toId);
+        when(invoicesRepository.findByFinancingRequestsId(FINANCING_REQUESTS_ID))
+                .thenReturn(List.of(invoice(BigDecimal.ZERO)));
+
+        WorkflowState result = workflowService.processAction(
+                FINANCING_REQUESTS_ID, "REJECT", "USER", USER_ID, "reject", null, null, null);
+
+        assertThat(result.getStatus()).isEqualTo("CANCELLED");
+        assertThat(financingRequest.getStatus()).isEqualTo(BigDecimal.valueOf(5));
+        verify(invoicesRepository, never()).findByFinancingRequestsId(any());
+    }
+
+    @ParameterizedTest(name = "NEXT on unrelated step {0} is not gated")
+    @CsvSource({
+            "TRANSFER_REGISTER, USER, 61, 62",
+            "BANK_CHECK_2, BRANCH, 5, 6",
+            "THP1_SEPAM_CODE, SYSTEM, 3, 4"
+    })
+    void processAction_next_onUnrelatedStep_isNotGated(String stepCode, String role, long fromId, long toId) {
+        BigDecimal from = BigDecimal.valueOf(fromId);
+        BigDecimal to = BigDecimal.valueOf(toId);
+        workflowState.setCurrentStepId(from);
+        WorkflowStep current = WorkflowStep.builder()
+                .workflowStepId(from).stepCode(stepCode).actorType("ANY")
+                .allowedRoles(role).allowedActions("NEXT,REJECT").build();
+        when(workflowStepRepository.findById(from)).thenReturn(Optional.of(current));
+        when(workflowStepRepository.findById(to)).thenReturn(Optional.of(step(to, "STEP_" + toId, "BANK")));
+        when(workflowTransitionRepository.findActiveTransitionsFromStep(from))
+                .thenReturn(List.of(alwaysTransition(fromId, toId, null)));
+        when(invoicesRepository.findByFinancingRequestsId(FINANCING_REQUESTS_ID))
+                .thenReturn(List.of(invoice(BigDecimal.ZERO)));
+
+        WorkflowState result = workflowService.processAction(
+                FINANCING_REQUESTS_ID, "NEXT", role, USER_ID, "next", null, null, null);
+
+        assertThat(result.getCurrentStepId()).isEqualTo(to);
+        verify(invoicesRepository, never()).findByFinancingRequestsId(any());
+        verify(workflowStateRepository, never()).lockCurrentStepId(any());
+    }
+
+    // ---------------------------------------------------------------------------------
+    // Buyer gate on BUYER_REGISTER (with WORKFLOW_STATE row lock)
+    // ---------------------------------------------------------------------------------
+
+    @ParameterizedTest(name = "buyer {0} on BUYER_REGISTER with an uninquired invoice is blocked")
+    @CsvSource({"NEXT", "PASS"})
+    void processAction_buyerNext_incompleteInvoice_isBlocked(String action) {
+        givenBuyerRegisterStep();
+        when(workflowStateRepository.lockCurrentStepId(FINANCING_REQUESTS_ID)).thenReturn(BigDecimal.ONE);
+        when(invoicesRepository.findByFinancingRequestsId(FINANCING_REQUESTS_ID))
+                .thenReturn(List.of(invoice(BigDecimal.ONE), invoice(BigDecimal.ZERO)));
+
+        assertTaxGateBlocks(action);
+        verify(workflowStateRepository).lockCurrentStepId(FINANCING_REQUESTS_ID);
+    }
+
+    @Test
+    void processAction_buyerNext_noInvoices_isBlocked() {
+        givenBuyerRegisterStep();
+        when(workflowStateRepository.lockCurrentStepId(FINANCING_REQUESTS_ID)).thenReturn(BigDecimal.ONE);
+        when(invoicesRepository.findByFinancingRequestsId(FINANCING_REQUESTS_ID)).thenReturn(List.of());
+
+        assertTaxGateBlocks("NEXT");
+    }
+
+    @Test
+    void processAction_buyerNext_allInvoicesInquired_movesToSellerAccept() {
+        givenBuyerRegisterStep();
+        when(workflowStateRepository.lockCurrentStepId(FINANCING_REQUESTS_ID)).thenReturn(BigDecimal.ONE);
+        when(invoicesRepository.findByFinancingRequestsId(FINANCING_REQUESTS_ID))
+                .thenReturn(List.of(invoice(BigDecimal.ONE)));
+
+        WorkflowState result = workflowService.processAction(
+                FINANCING_REQUESTS_ID, "NEXT", "USER", USER_ID, "buyer next", null, null, null);
+
+        assertThat(result.getCurrentStepId()).isEqualTo(BigDecimal.valueOf(2));
+    }
+
+    @Test
+    void processAction_buyerNext_stepChangedUnderLock_isRejected_withoutChanges() {
+        givenBuyerRegisterStep();
+        // the scheduler advanced the request to SELLER_ACCEPT after this request loaded its state
+        when(workflowStateRepository.lockCurrentStepId(FINANCING_REQUESTS_ID)).thenReturn(BigDecimal.valueOf(2));
+        when(invoicesRepository.findByFinancingRequestsId(FINANCING_REQUESTS_ID))
+                .thenReturn(List.of(invoice(BigDecimal.ONE)));
+
+        assertThatThrownBy(() -> workflowService.processAction(
+                FINANCING_REQUESTS_ID, "NEXT", "USER", USER_ID, "buyer next", null, null, null))
+                .isInstanceOf(BaseException.class)
+                .satisfies(e -> assertThat(((BaseException) e).getErrorCode())
+                        .isEqualTo(ErrorCode.WORKFLOW_STATE_CHANGED.getCode()));
+
+        verify(workflowStateRepository, never()).save(any(WorkflowState.class));
+        verify(workflowHistoryRepository, never()).save(any());
+        verify(financingRequestsRepository, never()).save(any(FinancingRequests.class));
+    }
+
+    @Test
+    void processAction_sellerNext_doesNotTakeRowLock() {
+        givenSellerStep("SELLER_ACCEPT", 2, 3);
+        when(invoicesRepository.findByFinancingRequestsId(FINANCING_REQUESTS_ID))
+                .thenReturn(List.of(invoice(BigDecimal.ONE)));
+
+        workflowService.processAction(FINANCING_REQUESTS_ID, "NEXT", "USER", USER_ID, "accept", null, null, null);
+
+        verify(workflowStateRepository, never()).lockCurrentStepId(any());
+    }
+
+    private void givenBuyerRegisterStep() {
+        BigDecimal from = BigDecimal.ONE;
+        BigDecimal to = BigDecimal.valueOf(2);
+        workflowState.setCurrentStepId(from);
+        WorkflowStep buyerRegister = WorkflowStep.builder()
+                .workflowStepId(from)
+                .stepCode("BUYER_REGISTER")
+                .actorType("BUYER")
+                .allowedRoles("USER")
+                .allowedActions("NEXT")
+                .build();
+        when(workflowStepRepository.findById(from)).thenReturn(Optional.of(buyerRegister));
+        when(workflowStepRepository.findById(to)).thenReturn(Optional.of(step(to, "SELLER_ACCEPT", "SELLER")));
+        when(workflowTransitionRepository.findActiveTransitionsFromStep(from))
+                .thenReturn(List.of(alwaysTransition(1, 2, null)));
+    }
+
+    private void assertTaxGateBlocks(String action) {
+        assertThatThrownBy(() -> workflowService.processAction(
+                FINANCING_REQUESTS_ID, action, "USER", USER_ID, "accept", null, null, null))
+                .isInstanceOf(BaseException.class)
+                .satisfies(e -> assertThat(((BaseException) e).getErrorCode())
+                        .isEqualTo(ErrorCode.TAX_INQUIRY_NOT_COMPLETE.getCode()));
+
+        verify(workflowStateRepository, never()).save(any(WorkflowState.class));
+        verify(workflowHistoryRepository, never()).save(any());
+        verify(financingRequestsRepository, never()).save(any(FinancingRequests.class));
+    }
+
+    private void givenSellerStep(String stepCode, long fromId, long toId) {
+        BigDecimal from = BigDecimal.valueOf(fromId);
+        BigDecimal to = BigDecimal.valueOf(toId);
+        workflowState.setCurrentStepId(from);
+        WorkflowStep sellerStep = WorkflowStep.builder()
+                .workflowStepId(from)
+                .stepCode(stepCode)
+                .actorType("SELLER")
+                .allowedRoles("USER")
+                .allowedActions("NEXT,REJECT")
+                .build();
+        when(workflowStepRepository.findById(from)).thenReturn(Optional.of(sellerStep));
+        when(workflowStepRepository.findById(to)).thenReturn(Optional.of(step(to, "STEP_" + toId, "BANK")));
+        when(workflowTransitionRepository.findActiveTransitionsFromStep(from))
+                .thenReturn(List.of(alwaysTransition(fromId, toId, null)));
+    }
+
+    private static Invoices invoice(BigDecimal taxStatus) {
+        return Invoices.builder()
+                .financingRequestsId(FINANCING_REQUESTS_ID)
+                .invoicesTaxStatus(taxStatus)
+                .build();
     }
 
     private static String stepCodeFor(long stepId) {

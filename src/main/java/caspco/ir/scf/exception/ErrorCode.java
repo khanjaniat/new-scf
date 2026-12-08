@@ -101,6 +101,8 @@ public enum ErrorCode {
     CUSTOMER_CHECK_API_ERROR(1303, "خطا در فراخوانی سرویس بررسی مشتری، لطفا مجددا سعی نمایید"),
     INQUITY_TOP_MANGER_API_ERROR(1303, "خطا در فراخوانی سرویس استعلام اعضا، لطفا مجددا سعی نمایید"),
     TAX_INQUIRY_API_ERROR(1303, "خطا در فراخوانی سرویس استعلام شناسه منحصر بفرد مالیاتی، لطفا مجددا سعی نمایید"),
+    TAX_INQUIRY_NOT_COMPLETE(1347, "امکان تایید تا تکمیل استعلام موفق تمامی شناسه های مالیاتی وجود ندارد"),
+    WORKFLOW_STATE_CHANGED(1348, "وضعیت درخواست تغییر کرده است، لطفا مجددا تلاش نمایید"),
     PAY_COMMISSION_API_ERROR(1303, "خطا در فراخوانی سرویس برداشت کارمزد، لطفا مجددا سعی نمایید"),
     SENDOTP_OK(0, "رمز یکبار مصرف با موفقیت ارسال شد"),
     LOGIN_OK(0, "ورود کاربر با موفقیت انجام شد"),
@@ -196,7 +198,8 @@ public enum ErrorCode {
     SYMBOL_STATUS_NOT_ACTIVE(20015,"وضعیت نماد در حالت فعال نیست لطفاً وضعیت نماد را بررسی کنید"),
     SYMBOL_NOT_FOUND(20016,"نماد وجود ندارد"),
     DUPLICATE_RECORD(20017, "قبلاً ثبت شده است"),
-    INVALID_ISSUER_PAID_STATUS(20018,"وضعیت پرداخت نامعتبر است");
+    INVALID_ISSUER_PAID_STATUS(20018,"وضعیت پرداخت نامعتبر است"),
+    COMPANY_PROFILE_NOT_COMPLETE(20019,"پروفایل این شرکت تکمیل نشده است");
 
     private final Integer code;
     private final String message;

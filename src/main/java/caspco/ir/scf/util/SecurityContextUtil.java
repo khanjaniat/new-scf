@@ -91,6 +91,14 @@ public class SecurityContextUtil {
         return null;
     }
 
+    public String getCurrentBranchCode(HttpServletRequest request) {
+        TokenPrincipal principal = resolvePrincipal(request);
+        if (principal != null && principal.branchCode() != null && !principal.branchCode().isBlank()) {
+            return principal.branchCode().trim();
+        }
+        return null;
+    }
+
     public String getCurrentBranchName(HttpServletRequest request) {
         TokenPrincipal principal = resolvePrincipal(request);
         if (principal != null && principal.branchName() != null && !principal.branchName().isBlank()) {

@@ -35,6 +35,23 @@ public class WorkflowService {
     private final FinancingRequestsRepository financingRequestsRepository;
     private final OracleDateConverter oracleDateConverter;
     private final NotificationService notificationService;
+    private final InvoicesRepository invoicesRepository;
+
+    /**
+     * Steps gated by tax inquiry: NEXT/PASS is allowed only when every invoice of the
+     * financing request has INVOICES_TAX_STATUS = 1.
+     */
+    private static final Set<String> TAX_INQUIRY_GATED_STEP_CODES = Set.of(
+            "BUYER_REGISTER",
+            "SELLER_ACCEPT",
+            "TRANSFER_SELLER_ACCEPT"
+    );
+    /**
+     * Gated steps that the tax inquiry scheduler can also advance; the user's NEXT takes the
+     * same WORKFLOW_STATE row lock so the two can never both perform the transition.
+     */
+    private static final Set<String> TAX_INQUIRY_LOCKED_STEP_CODES = Set.of("BUYER_REGISTER");
+    private static final Set<String> TAX_INQUIRY_GATED_ACTIONS = Set.of("NEXT", "PASS");
 
 
     private static final Set<String> TERMINAL_STEP_CODES = Set.of(
@@ -77,26 +94,20 @@ public class WorkflowService {
                             fmt("initializeWorkflowDiscount step=TRANSFER_REGISTER generic financingRequestsId=%s", financingRequestsId)));
         }
 
-        // Create workflow state for BUYER_REGISTER step
-        // Buyer registration is auto-confirmed by system, so we mark it as COMPLETED immediately
+        // Create workflow state for TRANSFER_REGISTER step (no system auto-confirm)
         WorkflowState workflowState = WorkflowState.builder()
                 .financingRequestsId(financingRequestsId)
                 .currentStepId(initialStep.getWorkflowStepId())
                 .assignedToUserId(buyerUserId)
-                .status("COMPLETED") // Buyer registration is auto-confirmed by system
+                .status("BUYER_REGISTER")
                 .createDate(LocalDateTime.now())
                 .modifyDate(LocalDateTime.now())
-                .completedDate(LocalDateTime.now()) // Auto-completed immediately
                 .build();
 
         workflowState = workflowStateRepository.save(workflowState);
 
-        // Update financing request status
+        // Financing request status = 1 (Registered)
         updateFinancingRequestStatus(financingRequestsId, initialStep);
-
-        // Record history for buyer registration (auto-confirmed)
-        recordHistory(financingRequestsId, null, initialStep.getWorkflowStepId(), buyerUserId,
-                "AUTO_CONFIRM", "ثبت درخواست توسط دارنده برات و تایید سیستمی درخواست");
 
         // Automatically transition to SELLER_ACCEPT step (requires seller confirmation)
         try {
@@ -133,13 +144,12 @@ public class WorkflowService {
 
                 workflowStateRepository.save(workflowState);
 
-                // Update financing request status based on seller accept step
-                updateFinancingRequestStatus(financingRequestsId, sellerAcceptStep);
+                // Financing request status stays 1 (Registered) until the seller accepts
 
                 // Record history for transition to seller accept
                 recordHistory(financingRequestsId, oldStepId, sellerAcceptStep.getWorkflowStepId(), buyerUserId,
                         "AUTO_TRANSITION",
-                        "ثبت درخواست توسط خریدار انجام شد و منتظر تایید فروشده میباشد");
+                        "ثبت درخواست توسط خریدار انجام شد و منتظر تایید فاکتور میباشد");
 
                 notifySellerOnStepEntry(financingRequestsId, sellerAcceptStep);
 
@@ -191,26 +201,20 @@ public class WorkflowService {
                             fmt("initializeWorkflowDiscount step=DISCOUNT_REGISTER generic financingRequestsId=%s", financingRequestsId)));
         }
 
-        // Create workflow state for BUYER_REGISTER step
-        // Buyer registration is auto-confirmed by system, so we mark it as COMPLETED immediately
+        // Create workflow state for DISCOUNT_REGISTER step (no system auto-confirm)
         WorkflowState workflowState = WorkflowState.builder()
                 .financingRequestsId(financingRequestsId)
                 .currentStepId(initialStep.getWorkflowStepId())
                 .assignedToUserId(buyerUserId)
-                .status("COMPLETED") // Buyer registration is auto-confirmed by system
+                .status("BUYER_REGISTER")
                 .createDate(LocalDateTime.now())
                 .modifyDate(LocalDateTime.now())
-                .completedDate(LocalDateTime.now()) // Auto-completed immediately
                 .build();
 
         workflowState = workflowStateRepository.save(workflowState);
 
-        // Update financing request status
+        // Financing request status = 1 (Registered)
         updateFinancingRequestStatus(financingRequestsId, initialStep);
-
-        // Record history for buyer registration (auto-confirmed)
-        recordHistory(financingRequestsId, null, initialStep.getWorkflowStepId(), buyerUserId,
-                "AUTO_CONFIRM", "ثبت درخواست توسط دارنده برات و تایید سیستمی درخواست");
 
         // Automatically transition via configured workflow transitions (e.g. DISCOUNT_REGISTER → BANK_CHECK_21)
         try {
@@ -235,7 +239,7 @@ public class WorkflowService {
 
                 workflowStateRepository.save(workflowState);
 
-                updateFinancingRequestStatus(financingRequestsId, nextStep);
+                // Financing request status stays 1 (Registered) until the next step is acted on
 
                 recordHistory(financingRequestsId, oldStepId, nextStep.getWorkflowStepId(), buyerUserId,
                         "AUTO_TRANSITION",
@@ -308,84 +312,27 @@ public class WorkflowService {
                     fmt("initializeWorkflow step for null creditTypeId  financingRequestsId=%s", financingRequestsId));
         }
 
-        // Create workflow state for BUYER_REGISTER step
-        // Buyer registration is auto-confirmed by system, so we mark it as COMPLETED immediately
+        // Create workflow state for BUYER_REGISTER step (no system auto-confirm)
         WorkflowState workflowState = WorkflowState.builder()
                 .financingRequestsId(financingRequestsId)
                 .currentStepId(initialStep.getWorkflowStepId())
                 .assignedToUserId(buyerUserId)
-                .status("COMPLETED") // Buyer registration is auto-confirmed by system
+                .status("PENDING") // Waiting for buyer confirmation
                 .createDate(LocalDateTime.now())
                 .modifyDate(LocalDateTime.now())
-                .completedDate(LocalDateTime.now()) // Auto-completed immediately
                 .build();
 
         workflowState = workflowStateRepository.save(workflowState);
 
-        // Update financing request status
+        // Financing request status = 1 (Registered)
         updateFinancingRequestStatus(financingRequestsId, initialStep);
 
-        // Record history for buyer registration (auto-confirmed)
+        // Stay on BUYER_REGISTER: the buyer moves the request to SELLER_ACCEPT with a NEXT action
         recordHistory(financingRequestsId, null, initialStep.getWorkflowStepId(), buyerUserId,
-                "AUTO_CONFIRM", "ثبت درخواست توسط خریدار و تایید سیستمی");
+                "REGISTER", "ثبت درخواست توسط خریدار");
 
-        // Automatically transition to SELLER_ACCEPT step (requires seller confirmation)
-        try {
-            // Get SELLER_ACCEPT step
-            WorkflowStep sellerAcceptStep;
-            if (creditTypeId != null) {
-                List<String> list = Arrays.asList("SELLER_ACCEPT", "GAM_SELLER_ACCEPT");
-                sellerAcceptStep = workflowStepRepository.findByStepCodeAndCreditType(list, creditTypeId)
-                        .orElseThrow(() -> new BaseException(
-                                String.format("فرایند گردش برای درخواست یافت نشد : %s", creditTypeId),
-                                INVALID_REQUEST.getCode(),
-                                fmt("initializeWorkflow step=SELLER_ACCEPT creditTypeId=%s financingRequestsId=%s",
-                                        creditTypeId, financingRequestsId)));
-            } else {
-                sellerAcceptStep = workflowStepRepository.findByStepCode("SELLER_ACCEPT")
-                        .orElseThrow(() -> new BaseException("فرایند گردش وجود ندارد", INVALID_REQUEST.getCode(),
-                                fmt("initializeWorkflow step=SELLER_ACCEPT generic financingRequestsId=%s",
-                                        financingRequestsId)));
-            }
-
-            // Check if transition exists from BUYER_REGISTER to SELLER_ACCEPT
-            Optional<WorkflowTransition> transitionOpt = workflowTransitionRepository
-                    .findActiveTransition(initialStep.getWorkflowStepId(), sellerAcceptStep.getWorkflowStepId());
-
-            if (transitionOpt.isPresent()) {
-                // Transition to SELLER_ACCEPT step
-                BigDecimal oldStepId = workflowState.getCurrentStepId();
-                workflowState.setCurrentStepId(sellerAcceptStep.getWorkflowStepId());
-                workflowState.setStatus("PENDING"); // Waiting for seller confirmation
-                workflowState.setCompletedDate(null); // Reset completed date for new step
-                workflowState.setModifyDate(LocalDateTime.now());
-
-                // Assign to seller (based on actor type)
-                assignToActor(workflowState, sellerAcceptStep);
-
-                workflowStateRepository.save(workflowState);
-
-                // Update financing request status based on seller accept step
-                updateFinancingRequestStatus(financingRequestsId, sellerAcceptStep);
-
-                // Record history for transition to seller accept
-                recordHistory(financingRequestsId, oldStepId, sellerAcceptStep.getWorkflowStepId(), buyerUserId,
-                        "AUTO_TRANSITION",
-                        "ثبت درخواست توسط خریدار انجام شد و منتظر تایید فروشده میباشد");
-
-                notifySellerOnStepEntry(financingRequestsId, sellerAcceptStep);
-
-                log.info("Workflow initialized and auto-transitioned: FinancingRequestsId: {}, From: {}, To: {}",
-                        financingRequestsId, initialStep.getStepCode(), sellerAcceptStep.getStepCode());
-            } else {
-                log.warn("No transition found from BUYER_REGISTER to SELLER_ACCEPT for FinancingRequestsId: {}",
-                        financingRequestsId);
-            }
-        } catch (Exception e) {
-            log.error("Error auto-transitioning to SELLER_ACCEPT for FinancingRequestsId: {}",
-                    financingRequestsId, e);
-            // Continue with BUYER_REGISTER step if transition fails
-        }
+        log.info("Workflow initialized: FinancingRequestsId: {}, Step: {}",
+                financingRequestsId, initialStep.getStepCode());
 
         return workflowState;
     }
@@ -912,6 +859,9 @@ public class WorkflowService {
 
     // Process action
     String actionUpper = actionType.toUpperCase();
+
+    // Tax inquiry gate: seller approval requires all invoices to be successfully inquired
+    assertTaxInquiryComplete(currentState, currentStep, actionUpper, financingRequestsId, userId);
         switch(actionUpper)
 
     {
@@ -1086,7 +1036,10 @@ private void updateFinancingRequestStatus(BigDecimal financingRequestsId, Workfl
 
     if (stepCode == null) {
         status = BigDecimal.valueOf(2); // Default: In Progress
-    } else if (stepCode.equalsIgnoreCase("BUYER_REGISTER")) {
+    } else if (stepCode.equalsIgnoreCase("BUYER_REGISTER") ||
+            stepCode.equalsIgnoreCase("GAM_BUYER_REGISTER") ||
+            stepCode.equalsIgnoreCase("TRANSFER_REGISTER") ||
+            stepCode.equalsIgnoreCase("DISCOUNT_REGISTER")) {
         status = BigDecimal.valueOf(1); // Registered
     } else if (stepCode.equalsIgnoreCase("SELLER_ACCEPT") ||
             stepCode.startsWith("BANK_") ||
@@ -1508,6 +1461,50 @@ private static String formatPermissionDeniedMessage(String userRole, WorkflowSte
     return String.format(
             "دسترسی غیر مجاز  کاربر با نقش %s  تلاش میکند برای  وضعیت  %s را انجام دهد ",
             userRole, resolveStepDisplayName(step));
+}
+
+/**
+ * Blocks NEXT/PASS on BUYER_REGISTER, SELLER_ACCEPT and TRANSFER_SELLER_ACCEPT until every invoice
+ * of the financing request has INVOICES_TAX_STATUS = 1. Invoice statuses are the source of truth
+ * (manual branch inquiry updates invoices but not FINANCING_REQUESTS.TAX_INQUIRY_COMPLETE). An empty
+ * invoice list is treated as incomplete (fail closed). Other actions and steps are not affected.
+ * <p>
+ * On BUYER_REGISTER the WORKFLOW_STATE row is locked first (the same lock the tax inquiry scheduler
+ * takes before advancing), and the action is refused if the step changed meanwhile, so a user NEXT
+ * and the scheduler can never both transition the request.
+ */
+private void assertTaxInquiryComplete(WorkflowState currentState, WorkflowStep currentStep, String actionUpper,
+                                      BigDecimal financingRequestsId, BigDecimal userId) {
+    if (!TAX_INQUIRY_GATED_ACTIONS.contains(actionUpper)
+            || currentStep.getStepCode() == null
+            || !TAX_INQUIRY_GATED_STEP_CODES.contains(currentStep.getStepCode().toUpperCase())) {
+        return;
+    }
+
+    if (TAX_INQUIRY_LOCKED_STEP_CODES.contains(currentStep.getStepCode().toUpperCase())) {
+        BigDecimal lockedStepId = workflowStateRepository.lockCurrentStepId(financingRequestsId);
+        if (lockedStepId == null || lockedStepId.compareTo(currentState.getCurrentStepId()) != 0) {
+            throw new BaseException(
+                    WORKFLOW_STATE_CHANGED.getMessage(),
+                    WORKFLOW_STATE_CHANGED.getCode(),
+                    fmt("processAction WORKFLOW_STATE_CHANGED financingRequestsId=%s loadedStepId=%s lockedStepId=%s actionType=%s userId=%s",
+                            financingRequestsId, currentState.getCurrentStepId(), lockedStepId, actionUpper, userId));
+        }
+    }
+
+    List<Invoices> invoices = invoicesRepository.findByFinancingRequestsId(financingRequestsId);
+    boolean allInvoicesInquired = invoices != null && !invoices.isEmpty() && invoices.stream()
+            .allMatch(invoice -> invoice.getInvoicesTaxStatus() != null
+                    && invoice.getInvoicesTaxStatus().compareTo(BigDecimal.ONE) == 0);
+
+    if (!allInvoicesInquired) {
+        throw new BaseException(
+                TAX_INQUIRY_NOT_COMPLETE.getMessage(),
+                TAX_INQUIRY_NOT_COMPLETE.getCode(),
+                fmt("processAction TAX_INQUIRY_NOT_COMPLETE financingRequestsId=%s stepCode=%s actionType=%s userId=%s invoiceCount=%s",
+                        financingRequestsId, currentStep.getStepCode(), actionUpper, userId,
+                        invoices == null ? 0 : invoices.size()));
+    }
 }
 
 private boolean hasPermission(WorkflowStep step, String userRole, String actionType) {

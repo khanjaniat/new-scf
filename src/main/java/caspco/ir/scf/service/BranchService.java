@@ -60,7 +60,8 @@ public class BranchService {
 
     @Transactional
     public PageResponse<CreditRequestResponseDTO> getCreditRequests(
-            BigDecimal companyId,
+            String branchCode,
+            BigDecimal branchId,
             BigDecimal status,
             int page,
             int size,
@@ -68,8 +69,8 @@ public class BranchService {
             String sortDir,
             Role role) {
 
-        log.info("Getting credit requests - role: {}, companyId: {}, status: {}, page: {}, size: {}",
-                role, companyId, status, page, size);
+        log.info("Getting credit requests - role: {}, branchCode: {}, branchId: {}, status: {}, page: {}, size: {}",
+                role, branchCode, branchId, status, page, size);
 
         // Default sorting
         if (sortBy == null || sortBy.isEmpty()) {
@@ -79,7 +80,6 @@ public class BranchService {
             sortDir = "DESC";
         }
 
-        // Create sort
         Sort sort = sortDir.equalsIgnoreCase("ASC")
                 ? Sort.by(sortBy).ascending()
                 : Sort.by(sortBy).descending();
@@ -88,29 +88,22 @@ public class BranchService {
 
         Page<CreditRequest> creditRequestPage;
 
-        // Role-based filtering
         if (role == Role.ADMIN) {
-            // ADMIN: Get all requests (ignore companyId filter)
-            if (status != null) {
-                creditRequestPage = creditRequestRepository.findByStatus(status, pageable);
-            } else {
-                creditRequestPage = creditRequestRepository.findAll(pageable);
-            }
-        } else if (role == Role.BRANCH) {
-            // BRANCH: Get only requests for this branch's company
-            if (companyId == null) {
-                log.warn("BRANCH role but companyId is null - returning empty page");
-                creditRequestPage = creditRequestRepository.findAll(pageable);
-                // Return empty results since we can't filter without companyId
-            } else if (status != null) {
-                creditRequestPage = creditRequestRepository.findByStatus(status, pageable);
-            } else {
-                creditRequestPage = creditRequestRepository.findAll(pageable);
-            }
+            // ADMIN: all branches
+            creditRequestPage = creditRequestRepository.findForBranch(status, null, null, pageable);
         } else {
-            // Other roles: default to all requests
-            log.warn("Unknown role: {} - returning all requests", role);
-            creditRequestPage = creditRequestRepository.findAll(pageable);
+            // Non-admin: restrict to the caller's branch (PROVIDER_BRANCH.BRANCH_CODE from the Keycloak token;
+            // falls back to branchId for legacy internal tokens that carry no branchCode)
+            boolean hasBranchCode = branchCode != null && !branchCode.isBlank();
+            if (!hasBranchCode && branchId == null) {
+                log.warn("Non-admin role {} without branchCode/branchId - access denied", role);
+                throw new AuthenticationException(INVALID_COMPANY_TOKEN);
+            }
+            creditRequestPage = creditRequestRepository.findForBranch(
+                    status,
+                    hasBranchCode ? branchCode.trim() : null,
+                    hasBranchCode ? null : branchId,
+                    pageable);
         }
 
         // Convert to DTOs and enrich with CreditAccounts sums and company information

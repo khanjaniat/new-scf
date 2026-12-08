@@ -1509,11 +1509,24 @@ public class InvoiceService {
                 financingRequestsRepository.findBySellerCompanyIdAndcreditTypeWithInvoices(
                         companyId, creditTypeIds, pageable);
 
+        // Reflect actual invoice tax statuses (including manual branch inquiries) for the seller gate
+        List<BigDecimal> financingRequestIds = financingRequestsPage.getContent().stream()
+                .map(FinancingRequestWithRemainingDTO::getFinancingRequest)
+                .filter(Objects::nonNull)
+                .map(FinancingRequests::getFinancingRequestsId)
+                .collect(Collectors.toList());
+        Map<BigDecimal, Boolean> invoicesTaxInquiryCompleteByRequestId =
+                resolveInvoicesTaxInquiryCompleteByFinancingRequestIds(financingRequestIds);
+
         List<FinancingRequestDTO> financingRequestDTOs = financingRequestsPage.getContent().stream()
                 .map(row -> {
                     FinancingRequestDTO dto = mapToFinancingRequestDTO(
                             row.getFinancingRequest(), userRole, AllowedActionsAudience.SELLER_USER_LIST);
                     applyRemainingAmountAndEndorsement(dto, row, companyId);
+                    if (row.getFinancingRequest() != null) {
+                        dto.setInvoicesTaxInquiryComplete(invoicesTaxInquiryCompleteByRequestId.getOrDefault(
+                                row.getFinancingRequest().getFinancingRequestsId(), false));
+                    }
                     return dto;
                 })
                 .collect(Collectors.toList());
